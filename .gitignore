@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vite/
+
+# TS build cache
+*.tsbuildinfo
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+Thumbs.db

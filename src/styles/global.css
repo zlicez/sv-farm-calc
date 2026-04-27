@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ДИЗАЙН-ТОКЕНЫ
+   ============================================================
+   Палитра построена как многоступенчатые шкалы (50..900),
+   плюс семантические алиасы. Все доступны как Tailwind classes
+   через @theme: bg-leaf-500, text-soil-700, border-leaf-200, ...
+
+   Принцип:
+     • soil-*    — древесина (рамки, текст, акценты деревянных табличек)
+     • leaf-*    — зелень (success, активные элементы, графики прибыли)
+     • sun-*     — солнце (warn, выделение, золото)
+     • berry-*   — ягода (danger, осенний акцент)
+     • sky-*     — небо (info, прохладные акценты)
+     • cream-*   — фон/поверхности
+   Семантика:
+     • text-*    — иерархия текста
+     • bg-*      — фоны
+     • border-*  — рамки
+     • success/warning/danger/info — алерты и метрики
+============================================================ */
+@theme {
+  /* ------- Cream / Surfaces ------- */
+  --color-cream-50:  #FFFDF4;
+  --color-cream-100: #FBF6E2;
+  --color-cream-200: #F4ECCB;
+  --color-cream-300: #EFE2B6;
+  --color-cream-400: #E9DDB0;
+  --color-cream-500: #D9C98E;
+  --color-cream-600: #B89A6F;
+
+  /* ------- Soil (wood) ------- */
+  --color-soil-50:   #F2E9D6;
+  --color-soil-100:  #E2D2B0;
+  --color-soil-200:  #C9AE82;
+  --color-soil-300:  #A98861;
+  --color-soil-400:  #8A6843;
+  --color-soil-500:  #6B4D2B;
+  --color-soil-600:  #4F3618;
+  --color-soil-700:  #3A270F;
+  --color-soil-800:  #261905;
+  --color-soil-900:  #140C00;
+
+  /* ------- Leaf (green) ------- */
+  --color-leaf-50:   #EEF5DC;
+  --color-leaf-100:  #D9E8B0;
+  --color-leaf-200:  #BCD480;
+  --color-leaf-300:  #99B855;
+  --color-leaf-400:  #7A9D34;
+  --color-leaf-500:  #5E8021;
+  --color-leaf-600:  #44621B;
+  --color-leaf-700:  #324A14;
+  --color-leaf-800:  #21320B;
+  --color-leaf-900:  #131D05;
+
+  /* ------- Sun (gold) ------- */
+  --color-sun-50:    #FCF3D8;
+  --color-sun-100:   #F9E5A4;
+  --color-sun-200:   #F3D070;
+  --color-sun-300:   #E8B85B;
+  --color-sun-400:   #D69A2A;
+  --color-sun-500:   #B27A14;
+  --color-sun-600:   #8C5C0A;
+  --color-sun-700:   #694305;
+  --color-sun-800:   #472D02;
+  --color-sun-900:   #281800;
+
+  /* ------- Berry (red) ------- */
+  --color-berry-50:  #FBE3E8;
+  --color-berry-100: #F4B5C0;
+  --color-berry-200: #E68196;
+  --color-berry-300: #D45370;
+  --color-berry-400: #B6324F;
+  --color-berry-500: #8E1F38;
+  --color-berry-600: #6E1428;
+  --color-berry-700: #500B1B;
+  --color-berry-800: #350510;
+  --color-berry-900: #1D0207;
+
+  /* ------- Sky (blue) ------- */
+  --color-sky-50:    #E2EEF4;
+  --color-sky-100:   #B6D2E0;
+  --color-sky-200:   #84B2C5;
+  --color-sky-300:   #5B93AB;
+  --color-sky-400:   #3A748D;
+  --color-sky-500:   #245770;
+  --color-sky-600:   #163E54;
+  --color-sky-700:   #0C2A3C;
+  --color-sky-800:   #061A27;
+  --color-sky-900:   #020D14;
+
+  /* ------- Семантические алиасы ------- */
+  --color-bg:        var(--color-cream-100);
+  --color-surface:   var(--color-cream-50);
+  --color-surface-2: var(--color-cream-200);
+  --color-border:    var(--color-soil-300);
+  --color-border-2:  var(--color-soil-200);
+
+  --color-text:      var(--color-soil-700);
+  --color-text-2:    var(--color-soil-600);
+  --color-text-3:    var(--color-soil-500);
+  --color-text-mute: var(--color-soil-400);
+
+  --color-success:   var(--color-leaf-500);
+  --color-success-bg:var(--color-leaf-50);
+  --color-warning:   var(--color-sun-500);
+  --color-warning-bg:var(--color-sun-50);
+  --color-danger:    var(--color-berry-500);
+  --color-danger-bg: var(--color-berry-50);
+  --color-info:      var(--color-sky-500);
+  --color-info-bg:   var(--color-sky-50);
+
+  /* ------- Сезонные (разделены на bg/fg для контраста бейджей) ------- */
+  --color-spring-bg: #DFEFC2;
+  --color-spring-fg: #324A14;
+  --color-summer-bg: #FBE6B5;
+  --color-summer-fg: #694305;
+  --color-fall-bg:   #F6CDB6;
+  --color-fall-fg:   #6E1428;
+  --color-winter-bg: #C9DDE7;
+  --color-winter-fg: #163E54;
+  --color-any-bg:    #DFC8EF;
+  --color-any-fg:    #4D2272;
+
+  /* ------- Шрифты ------- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+
+  /* ------- Радиусы ------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ------- Тени (для разных уровней) ------- */
+  --shadow-sm:     0 1px 0 rgba(74, 51, 24, 0.10);
+  --shadow-stamp:  0 3px 0 rgba(74, 51, 24, 0.18);   /* «штамп» — деревянная табличка */
+  --shadow-raised: 0 6px 0 rgba(74, 51, 24, 0.22);   /* приподнятый акцент */
+  --shadow-soft:   0 4px 18px rgba(74, 51, 24, 0.10);
+  --shadow-focus:  0 0 0 3px color-mix(in srgb, var(--color-leaf-400) 40%, transparent);
+
+  /* ------- Анимации ------- */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+============================================================ */
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at top, #FBF6E2 0%, #F4ECCB 45%, #E9DDB0 100%) fixed;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading reset — пользуемся .t-* в компонентах. */
+h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--color-soil-700); font-family: var(--font-display); }
+
+/* ============================================================
+   ТИПОГРАФИКА — иерархия классов
+   Используем как: <h1 class="t-h1">…</h1>
+============================================================ */
+.t-display { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+.t-h1      { font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+.t-h2      { font-family: var(--font-display); font-size: 20px; line-height: 1.2;  font-weight: 700; }
+.t-h3      { font-size: 16px; line-height: 1.25; font-weight: 700; color: var(--color-soil-700); }
+.t-body    { font-size: 14px; line-height: 1.5; color: var(--color-text); }
+.t-body-lg { font-size: 16px; line-height: 1.55; color: var(--color-text); }
+.t-caption { font-size: 12px; line-height: 1.4; color: var(--color-text-2); }
+.t-label   { font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-2); }
+.t-numeric { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+@media (min-width: 768px) {
+  .t-display { font-size: 40px; }
+  .t-h1      { font-size: 30px; }
+}
+
+/* ============================================================
+   КАРТОЧКА
+   Варианты: default | flat | accent | danger | warning | success | info
+   data-density="compact" уменьшает паддинг.
+============================================================ */
+.farm-card {
+  background: linear-gradient(180deg, var(--color-cream-50) 0%, var(--color-cream-200) 100%);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-stamp), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  padding: 16px 18px;
+}
+.farm-card[data-density="compact"] { padding: 10px 12px; }
+.farm-card[data-density="spacious"] { padding: 22px 24px; }
+
+.farm-card[data-variant="flat"]    { box-shadow: var(--shadow-sm); border-color: var(--color-border-2); }
+.farm-card[data-variant="accent"]  { border-color: var(--color-leaf-500); box-shadow: var(--shadow-raised); }
+.farm-card[data-variant="danger"]  { border-color: var(--color-danger);  background: linear-gradient(180deg, var(--color-cream-50), var(--color-danger-bg)); }
+.farm-card[data-variant="warning"] { border-color: var(--color-warning); background: linear-gradient(180deg, var(--color-cream-50), var(--color-warning-bg)); }
+.farm-card[data-variant="success"] { border-color: var(--color-success); background: linear-gradient(180deg, var(--color-cream-50), var(--color-success-bg)); }
+.farm-card[data-variant="info"]    { border-color: var(--color-info);    background: linear-gradient(180deg, var(--color-cream-50), var(--color-info-bg)); }
+
+.farm-card[data-interactive="true"] { cursor: pointer; transition: transform 0.12s var(--ease-bounce), box-shadow 0.12s; }
+.farm-card[data-interactive="true"]:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised), inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.farm-card[data-interactive="true"]:active { transform: translateY(0); box-shadow: var(--shadow-stamp), inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+
+/* ============================================================
+   КНОПКА
+   data-tone="primary | ghost | danger | success | warning"
+   data-size="sm | md | lg"
+   data-loading="true" — крутилка
+============================================================ */
+.farm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-soil-700);
+  background: var(--color-leaf-500);
+  color: var(--color-cream-50);
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.2;
+  box-shadow: var(--shadow-stamp);
+  transition: transform 0.06s, background 0.12s, color 0.12s, box-shadow 0.12s;
+  cursor: pointer;
+  user-select: none;
+}
+.farm-button:hover  { background: var(--color-leaf-400); }
+.farm-button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74,51,24,0.18); }
+.farm-button:focus-visible { outline: none; box-shadow: var(--shadow-stamp), var(--shadow-focus); }
+.farm-button:disabled { background: var(--color-cream-300); color: var(--color-text-mute); border-color: var(--color-border-2); cursor: not-allowed; box-shadow: none; transform: none; }
+
+.farm-button[data-size="sm"] { padding: 5px 10px; font-size: 12px; border-radius: var(--radius-xs); }
+.farm-button[data-size="lg"] { padding: 12px 22px; font-size: 16px; border-radius: var(--radius-md); }
+
+.farm-button[data-tone="ghost"] {
+  background: transparent;
+  color: var(--color-soil-700);
+  border-color: transparent;
+  box-shadow: none;
+}
+.farm-button[data-tone="ghost"]:hover  { background: rgba(74,51,24,0.08); }
+.farm-button[data-tone="ghost"]:active { transform: translateY(1px); }
+
+.farm-button[data-tone="primary-light"] {
+  background: var(--color-cream-50);
+  color: var(--color-soil-700);
+}
+.farm-button[data-tone="primary-light"]:hover { background: var(--color-sun-100); }
+
+.farm-button[data-tone="danger"]  { background: var(--color-danger);  border-color: var(--color-berry-700); }
+.farm-button[data-tone="danger"]:hover  { background: var(--color-berry-400); }
+.farm-button[data-tone="success"] { background: var(--color-success); border-color: var(--color-leaf-700); }
+.farm-button[data-tone="warning"] { background: var(--color-warning); color: var(--color-soil-800); border-color: var(--color-sun-600); }
+
+.farm-button[data-loading="true"] { pointer-events: none; opacity: 0.85; }
+.farm-button[data-loading="true"] .farm-button__spinner { display: inline-block; }
+.farm-button__spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: farm-spin 0.7s linear infinite;
+}
+@keyframes farm-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   ПОЛЯ ВВОДА
+============================================================ */
+.farm-input, .farm-select {
+  width: 100%;
+  background: var(--color-cream-50);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.farm-input::placeholder { color: var(--color-text-mute); }
+.farm-input:hover, .farm-select:hover { border-color: var(--color-soil-500); }
+.farm-input:focus, .farm-select:focus {
+  outline: none;
+  border-color: var(--color-leaf-500);
+  box-shadow: var(--shadow-focus);
+}
+.farm-input[aria-invalid="true"], .farm-select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 30%, transparent);
+}
+.farm-input:disabled, .farm-select:disabled { background: var(--color-cream-200); color: var(--color-text-mute); cursor: not-allowed; }
+
+/* ============================================================
+   PILL / БЕЙДЖ
+============================================================ */
+.farm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.farm-pill[data-size="md"] { font-size: 12.5px; padding: 4px 11px; }
+
+/* ============================================================
+   ALERT / CALLOUT
+============================================================ */
+.farm-alert {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 2px solid var(--color-info);
+  background: var(--color-info-bg);
+  color: var(--color-soil-700);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.farm-alert[data-tone="warning"] { border-color: var(--color-warning); background: var(--color-warning-bg); }
+.farm-alert[data-tone="danger"]  { border-color: var(--color-danger);  background: var(--color-danger-bg); }
+.farm-alert[data-tone="success"] { border-color: var(--color-success); background: var(--color-success-bg); }
+.farm-alert__title { font-weight: 700; color: var(--color-soil-700); margin-bottom: 2px; }
+
+/* ============================================================
+   ТАБЛИЦА — общий стиль для удобной читаемости
+============================================================ */
+.farm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.farm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-leaf-500);
+  color: var(--color-cream-50);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.farm-table thead th[data-sortable="true"] { cursor: pointer; user-select: none; }
+.farm-table thead th[data-sortable="true"]:hover { background: var(--color-leaf-600); }
+.farm-table thead th[data-numeric="true"] { text-align: right; }
+.farm-table thead th[data-active="true"] { background: var(--color-leaf-700); }
+
+.farm-table tbody td { padding: 10px 12px; vertical-align: middle; border-top: 1px solid var(--color-border-2); }
+.farm-table tbody td[data-numeric="true"] { text-align: right; font-variant-numeric: tabular-nums; }
+.farm-table tbody tr:nth-child(even) { background: rgba(255, 253, 244, 0.55); }
+.farm-table tbody tr:hover { background: var(--color-cream-300); }
+
+/* ============================================================
+   SKELETON (для loading)
+============================================================ */
+.farm-skeleton {
+  background: linear-gradient(90deg, var(--color-cream-200) 0%, var(--color-cream-300) 50%, var(--color-cream-200) 100%);
+  background-size: 200% 100%;
+  animation: farm-shimmer 1.4s linear infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes farm-shimmer {
+  0%   { background-position: 0% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   ФОКУС — глобальный паттерн для intercative элементов
+============================================================ */
+:where(button, [role="button"], a, summary):focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* Сетка с paper-эффектом для больших секций. */
+.farm-paper {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.0)),
+    repeating-linear-gradient(90deg, rgba(74,51,24,0.04) 0 1px, transparent 1px 3px);
+}
+
+/* Tabular numbers shorthand. */
+.tabnum { font-variant-numeric: tabular-nums; }
+
+/* Скроллбар. */
+::-webkit-scrollbar { height: 10px; width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-soil-300); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-soil-400); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Поддержка reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
