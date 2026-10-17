@@ -9,7 +9,12 @@ interface EmptyStateProps {
 
 /** Дружелюбный пустой стейт. Появляется, когда фильтры/поиск дают 0 строк
  *  или каталог пуст. Объясняет, что произошло, и подсказывает, что делать. */
-export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+}: EmptyStateProps) {
   return (
     <div className="farm-card text-center py-10 px-6">
       {icon && (
@@ -17,8 +22,10 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
           {icon}
         </div>
       )}
-      <div className="t-h2 mb-1">{title}</div>
-      {description && <p className="t-body mt-1 max-w-md mx-auto">{description}</p>}
+      <h2 className="t-h2 mb-1">{title}</h2>
+      {description && (
+        <p className="t-body mt-1 max-w-md mx-auto">{description}</p>
+      )}
       {action && <div className="mt-4 flex justify-center">{action}</div>}
     </div>
   );

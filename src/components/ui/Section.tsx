@@ -14,7 +14,15 @@ interface SectionProps {
 /** Группа карточек с общим заголовком. Используется на длинных страницах,
  *  чтобы пользователь читал контент по смысловым блокам, а не как
  *  бесконечную ленту карточек. */
-export function Section({ title, description, icon, action, children, divider, className = "" }: SectionProps) {
+export function Section({
+  title,
+  description,
+  icon,
+  action,
+  children,
+  divider,
+  className = "",
+}: SectionProps) {
   return (
     <section className={`grid gap-3 ${className}`}>
       {(title || action) && (

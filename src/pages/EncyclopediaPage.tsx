@@ -1,39 +1,29 @@
 import { CROPS } from "@/data/crops";
 import { CropTable } from "@/components/tables/CropTable";
-import { Alert } from "@/components/ui/Alert";
-import { BookOpen } from "lucide-react";
+
+const BASE_INPUTS = {
+  plantDay: 1,
+  seasonLength: 28,
+  plants: 1,
+  tillerBonus: false,
+  artisanBonus: false,
+  processing: "raw" as const,
+};
 
 export function EncyclopediaPage() {
   return (
-    <div className="grid gap-6">
-      <header>
-        <h1 className="t-display flex items-center gap-2">
-          <BookOpen /> Справочник культур
-        </h1>
-        <p className="t-body mt-1 max-w-prose">
-          Все 40+ культур Stardew Valley 1.6. Сортируйте по любому числовому столбцу,
-          фильтруйте по сезону, ищите по названию. Цветовая шкала справа показывает
-          относительную прибыль в день.
-        </p>
+    <div className="grid gap-5">
+      <header className="page-header">
+        <h1 className="t-display">Культуры</h1>
+        <details className="t-caption max-w-sm">
+          <summary className="cursor-pointer">Условия сравнения</summary>
+          <p className="mt-2">
+            Одна грядка, день 1, 28 дней. Обычное качество, без удобрений и
+            профессий. Теплица — 112 дней. Повторные посадки включены.
+          </p>
+        </details>
       </header>
-
-      <Alert tone="info">
-        Цены показаны для базового сценария — обычная продажа, посадка в день 1, без
-        бонусов профессий. Чтобы учесть Земледельца, Ремесленника или переработку —
-        перейдите в <b>Калькулятор</b>.
-      </Alert>
-
-      <CropTable
-        crops={CROPS}
-        baseInputs={{
-          plantDay: 1,
-          seasonLength: 28,
-          plants: 1,
-          tillerBonus: false,
-          artisanBonus: false,
-          processing: "raw",
-        }}
-      />
+      <CropTable crops={CROPS} baseInputs={BASE_INPUTS} />
     </div>
   );
 }

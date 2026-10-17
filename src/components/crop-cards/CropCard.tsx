@@ -1,4 +1,5 @@
 import { Pill, SeasonBadge } from "@/components/ui/Badge";
+import { GameIcon } from "@/components/ui/GameIcon";
 import type { Crop } from "@/types/crop";
 import { gold, goldPerDay, pct } from "@/lib/utils/format";
 import type { ProfitBreakdown } from "@/types/calculator";
@@ -20,9 +21,13 @@ export function CropCard({
   recommendation?: string;
 }) {
   const tone =
-    profit.profitPerDay >= 30 ? "good" :
-    profit.profitPerDay >= 15 ? "default" :
-    profit.profitPerDay > 0   ? "warn" : "bad";
+    profit.profitPerDay >= 30
+      ? "good"
+      : profit.profitPerDay >= 15
+        ? "default"
+        : profit.profitPerDay > 0
+          ? "warn"
+          : "bad";
 
   const valueColor = {
     good: "var(--color-success)",
@@ -42,8 +47,11 @@ export function CropCard({
     >
       {/* Header: иконка + имя + сезон */}
       <div className="flex items-start gap-3">
-        <div className="text-3xl select-none leading-none mt-0.5" aria-hidden="true">
-          {crop.icon}
+        <div
+          className="text-3xl select-none leading-none mt-0.5"
+          aria-hidden="true"
+        >
+          <GameIcon id={crop.id} size={40} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -58,13 +66,18 @@ export function CropCard({
 
       {/* Hero metric — самое важное число */}
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-3xl font-extrabold tabnum leading-none" style={{ color: valueColor }}>
+        <span
+          className="text-3xl font-extrabold tabnum leading-none"
+          style={{ color: valueColor }}
+        >
           {goldPerDay(profit.profitPerDay)}
         </span>
       </div>
       <div className="mt-1 flex flex-wrap gap-2">
         <Pill tone="info">за сезон {gold(profit.netProfit)}</Pill>
-        {profit.harvests > 0 && <Pill tone="neutral">сборов {profit.harvests}</Pill>}
+        {profit.harvests > 0 && (
+          <Pill tone="neutral">сборов {profit.harvests}</Pill>
+        )}
         {profit.roiPercent !== Infinity && profit.roiPercent !== 0 && (
           <Pill tone="sun">ROI {pct(profit.roiPercent, 0)}</Pill>
         )}
@@ -96,7 +109,13 @@ export function CropCard({
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex items-center justify-between gap-2">
       <dt className="t-label">{label}</dt>

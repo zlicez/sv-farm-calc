@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 
-type Variant = "default" | "flat" | "accent" | "danger" | "warning" | "success" | "info";
+type Variant =
+  "default" | "flat" | "accent" | "danger" | "warning" | "success" | "info";
 type Density = "default" | "compact" | "spacious";
 
 interface CardProps {
@@ -41,13 +42,17 @@ export function Card({
       className={`farm-card ${flush ? "!p-0 overflow-hidden" : ""} ${className}`}
     >
       {(title || action) && (
-        <div className={`flex items-center justify-between gap-3 ${flush ? "px-4 pt-4" : "mb-3"}`}>
+        <div
+          className={`flex items-center justify-between gap-3 ${flush ? "px-4 pt-4" : "mb-3"}`}
+        >
           <div className="min-w-0">
             <div className="t-h2 flex items-center gap-2">
               {icon}
-              <span className="truncate">{title}</span>
+              <span>{title}</span>
             </div>
-            {description && <div className="t-caption mt-0.5">{description}</div>}
+            {description && (
+              <div className="t-caption mt-0.5">{description}</div>
+            )}
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </div>

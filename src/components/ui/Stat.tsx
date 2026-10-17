@@ -39,7 +39,8 @@ export function Stat({
   deltaLabel,
   emphasized,
 }: StatProps) {
-  const valueSize = size === "lg" ? "text-3xl" : size === "sm" ? "text-lg" : "text-2xl";
+  const valueSize =
+    size === "lg" ? "text-3xl" : size === "sm" ? "text-lg" : "text-2xl";
 
   return (
     <div
@@ -51,7 +52,10 @@ export function Stat({
         {icon && <span className="text-soil-600">{icon}</span>}
         <div className="t-label flex-1 min-w-0 truncate">{label}</div>
       </div>
-      <div className={`mt-1 ${valueSize} font-extrabold tabnum leading-tight`} style={{ color: TONE_COLOR[tone] }}>
+      <div
+        className={`mt-1 ${valueSize} font-extrabold tabnum leading-tight`}
+        style={{ color: TONE_COLOR[tone] }}
+      >
         {value}
       </div>
       {(hint || delta !== undefined) && (
@@ -61,10 +65,20 @@ export function Stat({
               className="inline-flex items-center gap-0.5 font-bold"
               style={{
                 color:
-                  delta > 0 ? "var(--color-success)" : delta < 0 ? "var(--color-danger)" : "var(--color-text-mute)",
+                  delta > 0
+                    ? "var(--color-success)"
+                    : delta < 0
+                      ? "var(--color-danger)"
+                      : "var(--color-text-mute)",
               }}
             >
-              {delta > 0 ? <TrendingUp size={12} /> : delta < 0 ? <TrendingDown size={12} /> : <Minus size={12} />}
+              {delta > 0 ? (
+                <TrendingUp size={12} />
+              ) : delta < 0 ? (
+                <TrendingDown size={12} />
+              ) : (
+                <Minus size={12} />
+              )}
               {Math.abs(delta).toFixed(1)}
               {deltaLabel ? ` ${deltaLabel}` : ""}
             </span>

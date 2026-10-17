@@ -1,15 +1,41 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { Crop, Season } from "@/types/crop";
 import type { ProfitBreakdown, ProfitInputs } from "@/types/calculator";
 import { calcProfit } from "@/lib/formulas/cropProfit";
-import { gold, goldPerDay, pct } from "@/lib/utils/format";
-import { Search, ArrowUp, ArrowDown } from "lucide-react";
-import { SeasonBadge } from "@/components/ui/Badge";
+import { gold, goldPerDay } from "@/lib/utils/format";
+import { downloadCsv } from "@/lib/utils/csv";
+import {
+  Search,
+  ArrowUp,
+  ArrowDown,
+  Download,
+  ChevronDown,
+  RotateCcw,
+} from "lucide-react";
+import { SeasonBadge, Pill } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
+import { GameIcon } from "@/components/ui/GameIcon";
 
-type SortKey = "profitPerDay" | "netProfit" | "growthDays" | "seedPrice" | "name";
+type SortKey =
+  | "profitPerDay"
+  | "netProfit"
+  | "growthDays"
+  | "seedPrice"
+  | "sellPrice"
+  | "name";
+type Category = Crop["productType"] | "all";
+
+const SORT_LABELS: Record<SortKey, string> = {
+  profitPerDay: "Прибыль в день",
+  netProfit: "Прибыль за период",
+  growthDays: "Первый урожай",
+  seedPrice: "Цена семян",
+  sellPrice: "Цена урожая",
+  name: "Название",
+};
 
 export function CropTable({
   crops,
@@ -20,270 +46,512 @@ export function CropTable({
 }) {
   const [query, setQuery] = useState("");
   const [season, setSeason] = useState<Season | "all">("all");
+  const [category, setCategory] = useState<Category>("all");
+  const [regrowthOnly, setRegrowthOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("profitPerDay");
   const [asc, setAsc] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   const rows = useMemo(() => {
+    const search = query.trim().toLocaleLowerCase("ru");
     const list = crops
-      .filter((c) =>
-        season === "all" ? true : c.seasons.includes(season as Season) || c.seasons.includes("any"),
+      .filter(
+        (crop) =>
+          season === "all" || season === "any" || crop.seasons.includes(season),
       )
-      .filter((c) =>
-        query
-          ? c.nameRu.toLowerCase().includes(query.toLowerCase()) ||
-            c.nameEn.toLowerCase().includes(query.toLowerCase())
-          : true,
+      .filter((crop) => category === "all" || crop.productType === category)
+      .filter((crop) => !regrowthOnly || crop.regrowthDays !== null)
+      .filter(
+        (crop) =>
+          !search ||
+          `${crop.nameRu} ${crop.nameEn}`
+            .toLocaleLowerCase("ru")
+            .includes(search),
       )
-      .map((c) => ({ crop: c, profit: calcProfit({ ...baseInputs, cropId: c.id }) }));
-
-    list.sort((a, b) => {
-      const dir = asc ? 1 : -1;
+      .map((crop) => {
+        const greenhouse =
+          season === "any" ||
+          (season === "all" && crop.seasons.includes("any"));
+        const calculationSeason = season === "all" ? crop.seasons[0] : season;
+        return {
+          crop,
+          profit: calcProfit({
+            ...baseInputs,
+            cropId: crop.id,
+            season: calculationSeason,
+            greenhouse,
+            horizonDays: season === "any" ? 112 : baseInputs.seasonLength,
+          }),
+        };
+      });
+    const sortValue = ({
+      crop,
+      profit,
+    }: {
+      crop: Crop;
+      profit: ProfitBreakdown;
+    }) => {
       switch (sortKey) {
         case "profitPerDay":
-          return (a.profit.profitPerDay - b.profit.profitPerDay) * dir;
+          return profit.profitPerDay;
         case "netProfit":
-          return (a.profit.netProfit - b.profit.netProfit) * dir;
+          return profit.netProfit;
         case "growthDays":
-          return (a.crop.growthDays - b.crop.growthDays) * dir;
+          return crop.growthDays;
         case "seedPrice":
-          return (a.crop.seedPrice - b.crop.seedPrice) * dir;
+          return crop.seedPrice;
+        case "sellPrice":
+          return crop.sellPriceBase;
         case "name":
-          return a.crop.nameRu.localeCompare(b.crop.nameRu) * dir;
+          return 0;
       }
+    };
+    return list.sort((a, b) => {
+      const order =
+        sortKey === "name"
+          ? a.crop.nameRu.localeCompare(b.crop.nameRu, "ru")
+          : sortValue(a) - sortValue(b);
+      return (
+        order * (asc ? 1 : -1) ||
+        a.crop.nameRu.localeCompare(b.crop.nameRu, "ru")
+      );
     });
-    return list;
-  }, [crops, baseInputs, query, season, sortKey, asc]);
+  }, [crops, baseInputs, query, season, category, regrowthOnly, sortKey, asc]);
 
-  const maxProfitPerDay = Math.max(...rows.map((r) => r.profit.profitPerDay), 1);
+  const hasFilters =
+    query !== "" || season !== "all" || category !== "all" || regrowthOnly;
+  const resetFilters = () => {
+    setQuery("");
+    setSeason("all");
+    setCategory("all");
+    setRegrowthOnly(false);
+  };
+  const changeSort = (key: SortKey) => {
+    if (key === sortKey) setAsc(!asc);
+    else {
+      setSortKey(key);
+      setAsc(key === "name" || key === "growthDays" || key === "seedPrice");
+    }
+  };
+  const exportRows = () =>
+    downloadCsv(
+      "stardew-crops.csv",
+      [
+        "Культура",
+        "English",
+        "Сезоны",
+        "Семена (g)",
+        "Цена урожая (g)",
+        "Первый урожай (дни)",
+        "Повторный урожай (дни)",
+        "Сборов",
+        "Прибыль (g)",
+        "Прибыль в день (g)",
+        "Источник семян",
+      ],
+      rows.map(({ crop, profit }) => [
+        crop.nameRu,
+        crop.nameEn,
+        crop.seasons.join(", "),
+        crop.seedPrice || "Не продаются",
+        crop.sellPriceBase,
+        crop.growthDays,
+        crop.regrowthDays,
+        profit.harvests,
+        profit.netProfit,
+        Number(profit.profitPerDay.toFixed(2)),
+        crop.seedSource,
+      ]),
+    );
 
   return (
-    <div className="grid gap-3">
-      {/* Filters */}
-      <Card density="compact">
-        <div className="grid md:grid-cols-[1fr_auto_auto] gap-3">
-          <div className="relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-soil-500" aria-hidden="true" />
-            <label htmlFor="enc-search" className="sr-only">Поиск культуры</label>
-            <input
-              id="enc-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Поиск по названию (ru / en)…"
-              className="farm-input pl-9"
-            />
+    <div className="grid gap-4">
+      <Card className="table-toolbar">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div>
+            <label
+              htmlFor="enc-search"
+              className="block text-sm font-semibold text-soil-700 mb-1"
+            >
+              Найти культуру
+            </label>
+            <div className="relative">
+              <Search
+                size={17}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-soil-500"
+                aria-hidden="true"
+              />
+              <input
+                id="enc-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Название культуры"
+                className="farm-input !pl-10"
+              />
+            </div>
           </div>
-          <select
+          <Select
+            label="Сезон"
             value={season}
             onChange={(e) => setSeason(e.target.value as Season | "all")}
-            className="farm-select"
-            aria-label="Фильтр по сезону"
           >
             <option value="all">Все сезоны</option>
-            <option value="spring">🌱 Весна</option>
-            <option value="summer">☀️ Лето</option>
-            <option value="fall">🍂 Осень</option>
-            <option value="any">🏝️ Многосезонные</option>
-          </select>
+            <option value="spring">Весна</option>
+            <option value="summer">Лето</option>
+            <option value="fall">Осень</option>
+            <option value="winter">Зима</option>
+            <option value="any">Теплица · 112 дней</option>
+          </Select>
+          <Select
+            label="Тип культуры"
+            value={category}
+            onChange={(e) => setCategory(e.target.value as Category)}
+          >
+            <option value="all">Все культуры</option>
+            <option value="vegetable">Овощи</option>
+            <option value="fruit">Фрукты и ягоды</option>
+            <option value="flower">Цветы</option>
+            <option value="grain">Злаки</option>
+            <option value="forage">Дикоросы</option>
+            <option value="seed">Зёрна и семена</option>
+            <option value="other">Особые культуры</option>
+          </Select>
+          <Select
+            label="Сортировка"
+            value={sortKey}
+            onChange={(e) => changeSort(e.target.value as SortKey)}
+          >
+            {Object.entries(SORT_LABELS).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </Select>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="t-caption">
-            Найдено культур: <b>{rows.length}</b>
-          </span>
-          {(query || season !== "all") && (
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
+          <label className="flex items-center gap-2 text-sm cursor-pointer text-soil-700">
+            <input
+              type="checkbox"
+              checked={regrowthOnly}
+              onChange={(e) => setRegrowthOnly(e.target.checked)}
+              className="accent-leaf-600 h-4 w-4"
+            />
+            Только повторный урожай
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="t-caption mr-1" aria-live="polite">
+              Культур: <b>{rows.length}</b>
+            </span>
             <Button
               tone="ghost"
               size="sm"
-              onClick={() => {
-                setQuery("");
-                setSeason("all");
-              }}
+              onClick={() => setAsc(!asc)}
+              iconLeft={asc ? <ArrowUp size={14} /> : <ArrowDown size={14} />}
+              aria-label={
+                asc ? "Сортировать по убыванию" : "Сортировать по возрастанию"
+              }
             >
-              Сбросить фильтры
+              {asc ? "По возрастанию" : "По убыванию"}
             </Button>
-          )}
+            {hasFilters && (
+              <Button
+                tone="ghost"
+                size="sm"
+                onClick={resetFilters}
+                iconLeft={<RotateCcw size={14} />}
+              >
+                Сбросить
+              </Button>
+            )}
+            <Button
+              tone="primary-light"
+              size="sm"
+              onClick={exportRows}
+              disabled={rows.length === 0}
+              iconLeft={<Download size={14} />}
+            >
+              CSV
+            </Button>
+          </div>
         </div>
       </Card>
-
-      {/* Table */}
       {rows.length === 0 ? (
         <EmptyState
-          icon="🔍"
-          title="Ничего не найдено"
-          description="Попробуйте сбросить фильтры или ввести другое название."
+          icon={<GameIcon id="seeds" size={48} />}
+          title="Культуры не найдены"
+          description="Измените поиск или фильтры."
           action={
-            <Button
-              onClick={() => {
-                setQuery("");
-                setSeason("all");
-              }}
-              size="sm"
-            >
+            <Button onClick={resetFilters} size="sm">
               Сбросить фильтры
             </Button>
           }
         />
       ) : (
-        <Card flush>
-          <div className="overflow-x-auto">
-            <table className="farm-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <SortableTh
-                    label="Культура"
-                    isActive={sortKey === "name"}
-                    asc={asc}
-                    onClick={() => toggleSort("name", sortKey, asc, setSortKey, setAsc)}
-                  />
-                  <th>Сезон</th>
-                  <SortableTh
-                    label="Семена"
-                    numeric
-                    isActive={sortKey === "seedPrice"}
-                    asc={asc}
-                    onClick={() => toggleSort("seedPrice", sortKey, asc, setSortKey, setAsc)}
-                  />
-                  <th data-numeric="true">Цена</th>
-                  <th data-numeric="true">Сборов</th>
-                  <SortableTh
-                    label="Дней"
-                    numeric
-                    isActive={sortKey === "growthDays"}
-                    asc={asc}
-                    onClick={() => toggleSort("growthDays", sortKey, asc, setSortKey, setAsc)}
-                  />
-                  <SortableTh
-                    label="Прибыль"
-                    numeric
-                    isActive={sortKey === "netProfit"}
-                    asc={asc}
-                    onClick={() => toggleSort("netProfit", sortKey, asc, setSortKey, setAsc)}
-                  />
-                  <SortableTh
-                    label="/день"
-                    numeric
-                    isActive={sortKey === "profitPerDay"}
-                    asc={asc}
-                    onClick={() => toggleSort("profitPerDay", sortKey, asc, setSortKey, setAsc)}
-                  />
-                  <th data-numeric="true">ROI</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(({ crop, profit }, idx) => (
-                  <CropRow
-                    key={crop.id}
-                    idx={idx + 1}
-                    crop={crop}
-                    profit={profit}
-                    maxPerDay={maxProfitPerDay}
-                  />
-                ))}
-              </tbody>
-            </table>
+        <>
+          <Card flush className="desktop-crop-table hidden md:block">
+            <div className="overflow-x-auto">
+              <table className="farm-table">
+                <caption className="sr-only">
+                  Культуры, цены семян, сроки роста и прибыль при обычной
+                  продаже
+                </caption>
+                <thead>
+                  <tr>
+                    <SortableTh
+                      label="Культура"
+                      active={sortKey === "name"}
+                      asc={asc}
+                      onClick={() => changeSort("name")}
+                    />
+                    <th scope="col">Сезон</th>
+                    <SortableTh
+                      label="Семена"
+                      numeric
+                      active={sortKey === "seedPrice"}
+                      asc={asc}
+                      onClick={() => changeSort("seedPrice")}
+                    />
+                    <SortableTh
+                      label="Урожай"
+                      numeric
+                      active={sortKey === "sellPrice"}
+                      asc={asc}
+                      onClick={() => changeSort("sellPrice")}
+                    />
+                    <SortableTh
+                      label="Рост"
+                      numeric
+                      active={sortKey === "growthDays"}
+                      asc={asc}
+                      onClick={() => changeSort("growthDays")}
+                    />
+                    <th scope="col" data-numeric="true">
+                      Сборов
+                    </th>
+                    <SortableTh
+                      label="Прибыль"
+                      numeric
+                      active={sortKey === "netProfit"}
+                      asc={asc}
+                      onClick={() => changeSort("netProfit")}
+                    />
+                    <SortableTh
+                      label="В день"
+                      numeric
+                      active={sortKey === "profitPerDay"}
+                      asc={asc}
+                      onClick={() => changeSort("profitPerDay")}
+                    />
+                    <th scope="col">
+                      <span className="sr-only">Подробности</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map(({ crop, profit }) => (
+                    <Fragment key={crop.id}>
+                      <tr>
+                        <td>
+                          <CropIdentity crop={crop} />
+                        </td>
+                        <td>
+                          <div className="flex flex-wrap gap-1">
+                            {crop.seasons.map((s) => (
+                              <SeasonBadge key={s} season={s} />
+                            ))}
+                          </div>
+                        </td>
+                        <td data-numeric="true">
+                          {crop.seedPrice > 0 ? (
+                            gold(crop.seedPrice)
+                          ) : (
+                            <span className="t-caption">Не продаются</span>
+                          )}
+                        </td>
+                        <td data-numeric="true">{gold(crop.sellPriceBase)}</td>
+                        <td data-numeric="true">
+                          {crop.growthDays} д.
+                          <div className="t-caption">
+                            {crop.regrowthDays === null
+                              ? "Новый посев"
+                              : `Далее каждые ${crop.regrowthDays} д.`}
+                          </div>
+                        </td>
+                        <td data-numeric="true">{profit.harvests}</td>
+                        <td data-numeric="true" className="font-semibold">
+                          {gold(profit.netProfit)}
+                        </td>
+                        <td
+                          data-numeric="true"
+                          className="font-semibold text-leaf-700"
+                        >
+                          {goldPerDay(profit.profitPerDay)}
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            className="farm-button !p-2"
+                            data-tone="ghost"
+                            aria-label={`Подробности: ${crop.nameRu}`}
+                            aria-expanded={expanded === crop.id}
+                            aria-controls={`crop-details-${crop.id}`}
+                            onClick={() =>
+                              setExpanded(expanded === crop.id ? null : crop.id)
+                            }
+                          >
+                            <ChevronDown
+                              size={16}
+                              className={
+                                expanded === crop.id ? "rotate-180" : ""
+                              }
+                            />
+                          </button>
+                        </td>
+                      </tr>
+                      {expanded === crop.id && (
+                        <tr id={`crop-details-${crop.id}`}>
+                          <td colSpan={9}>
+                            <CropDetails crop={crop} />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+          <div className="mobile-crop-cards grid gap-3 md:hidden">
+            {rows.map(({ crop, profit }) => (
+              <Card key={crop.id} density="compact">
+                <div className="flex items-start justify-between gap-3">
+                  <CropIdentity crop={crop} />
+                  <div className="text-right">
+                    <div className="font-semibold text-leaf-700 tabnum">
+                      {goldPerDay(profit.profitPerDay)}
+                    </div>
+                    <div className="t-caption">
+                      {gold(profit.netProfit)} за период
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1 mt-3">
+                  {crop.seasons.map((s) => (
+                    <SeasonBadge key={s} season={s} />
+                  ))}
+                  {crop.regrowthDays !== null && (
+                    <Pill tone="leaf">Повторный урожай</Pill>
+                  )}
+                </div>
+                <dl className="grid grid-cols-3 gap-3 mt-4 text-sm">
+                  <div>
+                    <dt className="t-caption">Семена</dt>
+                    <dd className="font-semibold mt-1">
+                      {crop.seedPrice > 0
+                        ? gold(crop.seedPrice)
+                        : "Не продаются"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="t-caption">Первый урожай</dt>
+                    <dd className="font-semibold mt-1">{crop.growthDays} д.</dd>
+                  </div>
+                  <div>
+                    <dt className="t-caption">Сборов</dt>
+                    <dd className="font-semibold mt-1">{profit.harvests}</dd>
+                  </div>
+                </dl>
+                <details className="mt-4 pt-3 border-t border-soil-200">
+                  <summary className="text-sm text-soil-600 cursor-pointer">
+                    Семена и свойства
+                  </summary>
+                  <div className="mt-3">
+                    <CropDetails crop={crop} />
+                  </div>
+                </details>
+              </Card>
+            ))}
           </div>
-        </Card>
+        </>
       )}
     </div>
   );
 }
 
-function toggleSort(
-  key: SortKey,
-  current: SortKey,
-  asc: boolean,
-  setKey: (k: SortKey) => void,
-  setAsc: (v: boolean) => void,
-) {
-  if (key === current) setAsc(!asc);
-  else {
-    setKey(key);
-    setAsc(false);
-  }
+function CropIdentity({ crop }: { crop: Crop }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="text-2xl select-none" aria-hidden="true">
+        <GameIcon id={crop.id} size={32} />
+      </span>
+      <div>
+        <div className="font-semibold text-soil-800">{crop.nameRu}</div>
+        <div className="t-caption">{crop.nameEn}</div>
+      </div>
+    </div>
+  );
 }
-
+function CropDetails({ crop }: { crop: Crop }) {
+  return (
+    <div className="grid gap-2 text-sm text-soil-600">
+      <p>
+        <b className="text-soil-700">Семена:</b>{" "}
+        {crop.seedSource ?? "Получение вне магазина"}
+        {crop.yearAvailable === 2 ? " · со второго года" : ""}.
+      </p>
+      <p>
+        <b className="text-soil-700">Цена, обычное качество:</b>{" "}
+        {gold(crop.sellPriceBase)} / шт.
+      </p>
+      {crop.obtainHint && <p>{crop.obtainHint}</p>}
+      {crop.notes && <p>{crop.notes}</p>}
+      {crop.seedPrice === 0 && (
+        <p>Семена нужно получить заранее; стоимость в расчёте — 0g.</p>
+      )}
+    </div>
+  );
+}
 function SortableTh({
   label,
-  isActive,
+  active,
   asc,
   onClick,
   numeric,
 }: {
   label: string;
-  isActive: boolean;
+  active: boolean;
   asc: boolean;
   onClick: () => void;
   numeric?: boolean;
 }) {
   return (
     <th
+      scope="col"
       data-sortable="true"
-      data-active={isActive ? "true" : undefined}
+      data-active={active ? "true" : undefined}
       data-numeric={numeric ? "true" : undefined}
-      aria-sort={isActive ? (asc ? "ascending" : "descending") : "none"}
-      onClick={onClick}
+      aria-sort={active ? (asc ? "ascending" : "descending") : "none"}
     >
-      <span className={`inline-flex items-center gap-1 ${numeric ? "justify-end w-full" : ""}`}>
-        {label}
-        {isActive ? (
-          asc ? <ArrowUp size={11} /> : <ArrowDown size={11} />
-        ) : (
-          <span className="opacity-40">↕</span>
-        )}
-      </span>
-    </th>
-  );
-}
-
-function CropRow({
-  idx,
-  crop,
-  profit,
-  maxPerDay,
-}: {
-  idx: number;
-  crop: Crop;
-  profit: ProfitBreakdown;
-  maxPerDay: number;
-}) {
-  const intensity = Math.max(0, profit.profitPerDay / maxPerDay);
-  return (
-    <tr>
-      <td className="text-soil-500 tabnum">{idx}</td>
-      <td>
-        <div className="flex items-center gap-2">
-          <span className="text-xl select-none" aria-hidden="true">{crop.icon}</span>
-          <div className="min-w-0">
-            <div className="font-semibold text-soil-700 truncate">{crop.nameRu}</div>
-            <div className="t-caption truncate">{crop.nameEn}</div>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div className="flex flex-wrap gap-1">
-          {crop.seasons.map((s) => (
-            <SeasonBadge key={s} season={s} />
-          ))}
-        </div>
-      </td>
-      <td data-numeric="true">{gold(crop.seedPrice)}</td>
-      <td data-numeric="true">{gold(crop.sellPriceBase)}</td>
-      <td data-numeric="true">{profit.harvests}</td>
-      <td data-numeric="true">{profit.totalGrowthDays || "—"}</td>
-      <td data-numeric="true" className="font-semibold">{gold(profit.netProfit)}</td>
-      <td
-        data-numeric="true"
-        className="font-bold"
-        style={{
-          background:
-            intensity > 0
-              ? `linear-gradient(90deg, color-mix(in srgb, var(--color-leaf-200) ${intensity * 50}%, transparent) 0%, transparent ${intensity * 100}%)`
-              : undefined,
-        }}
+      <button
+        type="button"
+        onClick={onClick}
+        className={`inline-flex items-center gap-1.5 py-1 ${numeric ? "justify-end w-full" : ""}`}
+        aria-label={`Сортировать: ${label}`}
       >
-        {goldPerDay(profit.profitPerDay)}
-      </td>
-      <td data-numeric="true">{pct(profit.roiPercent, 0)}</td>
-    </tr>
+        {label}
+        {active ? (
+          asc ? (
+            <ArrowUp size={13} />
+          ) : (
+            <ArrowDown size={13} />
+          )
+        ) : (
+          <span className="opacity-40" aria-hidden="true">
+            ↕
+          </span>
+        )}
+      </button>
+    </th>
   );
 }

@@ -1,0 +1,891 @@
+body {
+  font-size: 24px;
+  line-height: 1.15;
+  font-synthesis: none;
+  background-image:
+    linear-gradient(var(--game-overlay), var(--game-overlay)),
+    url("/assets/stardew/panorama.png");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  caret-color: var(--color-text);
+}
+
+.pixel-image {
+  image-rendering: pixelated;
+}
+.game-icon {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+.game-window {
+  border: 15px solid transparent;
+  border-image: url("/assets/stardew/menuBorder.png") 15 / 15px / 0 stretch;
+  background: var(--color-surface);
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+.app-shell {
+  max-width: 1680px;
+  margin: 20px auto;
+  padding: 0 20px;
+  min-height: calc(100dvh - 40px);
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 18px;
+}
+.app-sidebar {
+  top: 20px;
+  height: calc(100dvh - 40px);
+  padding: 10px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.brand {
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.brand-logo {
+  width: 152px;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+}
+.brand-caption {
+  font-size: 18px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-text-2);
+}
+.main-nav {
+  gap: 7px;
+  margin-top: 20px;
+}
+.main-nav button,
+.saved-nav {
+  font-size: 22px;
+  line-height: 1.05;
+  min-height: 48px;
+  padding: 7px 4px;
+  gap: 8px;
+  min-width: 0;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  color: var(--color-text);
+}
+.main-nav button:hover,
+.saved-nav:hover {
+  background: var(--color-cream-200);
+}
+.main-nav button[aria-current="page"] {
+  background: var(--color-leaf-100);
+  border-color: var(--color-leaf-600);
+  color: var(--color-leaf-700);
+}
+.nav-dot {
+  display: none;
+}
+.nav-divider {
+  margin: 16px 4px 7px;
+}
+.saved-nav span {
+  font-size: 20px;
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+.sidebar-bottom {
+  padding-top: 24px;
+}
+.theme-picker {
+  display: grid;
+  gap: 5px;
+}
+.theme-picker__label {
+  font-size: 20px;
+  color: var(--color-text-2);
+}
+.theme-picker__select.farm-select {
+  font-size: 23px;
+  padding-right: 27px;
+  min-width: 0;
+  width: 100%;
+}
+.wiki-link {
+  margin: 17px 0;
+  gap: 5px;
+  font-size: 18px;
+}
+.sidebar-footer {
+  font-size: 16px;
+  line-height: 1.15;
+}
+.sidebar-footer > span:last-child {
+  margin: 0;
+}
+.app-workspace {
+  background: var(--color-bg);
+}
+.app-topbar {
+  height: 64px;
+  padding: 0 22px;
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-border);
+}
+.breadcrumb {
+  font-size: 20px;
+  gap: 8px;
+}
+.topbar-right {
+  gap: 10px;
+}
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 2px solid var(--color-border-2);
+  padding: 5px 9px;
+  font-size: 22px;
+  line-height: 1.1;
+  border-radius: 3px;
+  min-height: 44px;
+}
+.theme-quick {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-frame);
+  background: var(--color-surface);
+  border-radius: 3px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.app-main {
+  padding: 24px 22px;
+  min-height: calc(100dvh - 150px);
+}
+.t-display,
+.manager-header .t-display {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-shadow: 1px 1px var(--color-frame-light);
+}
+.t-h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.t-h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.section-title .t-h2 {
+  font-size: 28px;
+}
+.manager-settings .grid-cols-2 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.t-h3 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.t-body,
+.t-body-lg,
+.text-sm {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.t-caption,
+.text-xs {
+  font-size: 20px;
+  line-height: 1.15;
+}
+.t-label {
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.farm-card {
+  border: 2px solid var(--color-frame);
+  border-radius: 4px;
+  padding: 18px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 2px var(--color-frame-light);
+}
+.farm-card[data-density="compact"] {
+  padding: 16px;
+}
+.farm-card[data-interactive="true"]:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 2px var(--color-frame-light);
+}
+.farm-input,
+.farm-select {
+  min-width: 0;
+  min-height: 46px;
+  border: 2px solid var(--color-frame);
+  border-radius: 3px;
+  background: var(--color-field);
+  color: var(--color-text);
+  font-size: 24px;
+  line-height: 1.1;
+  padding: 8px 10px;
+  box-shadow: inset 0 2px 0 var(--color-border);
+}
+.farm-select {
+  padding-right: 29px;
+}
+.farm-input::placeholder {
+  color: var(--color-text-2);
+  opacity: 1;
+}
+.farm-input.pr-12 {
+  padding-right: 36px;
+}
+.farm-input:focus,
+.farm-select:focus,
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.farm-input[aria-invalid="true"],
+.farm-select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+.crop-select {
+  position: relative;
+}
+.crop-select[data-has-icon="true"] select {
+  padding-left: 43px;
+}
+.crop-select__icon {
+  position: absolute;
+  left: 11px;
+  bottom: 11px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.crop-select[data-has-description="true"] .crop-select__icon {
+  display: none;
+}
+.crop-select[data-has-description="true"] select {
+  padding-left: 10px;
+}
+.farm-button {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.05;
+  min-height: 46px;
+  padding: 8px 14px;
+  color: var(--color-on-action);
+  background: var(--color-action);
+  border: 2px solid var(--color-frame);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 0 #ffffff29,
+    0 2px 0 var(--color-frame);
+}
+.farm-button:not(:disabled):hover {
+  background: var(--color-action-hover);
+}
+.farm-button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 #ffffff19;
+}
+.farm-button[data-size="sm"] {
+  font-size: 21px;
+  min-height: 42px;
+  padding: 7px 10px;
+}
+.farm-button[data-size="lg"] {
+  font-size: 25px;
+  min-height: 50px;
+}
+.farm-button[data-tone="ghost"],
+.farm-button[data-tone="primary-light"] {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-frame);
+}
+.farm-button[data-tone="ghost"]:not(:disabled):hover,
+.farm-button[data-tone="primary-light"]:not(:disabled):hover {
+  background: var(--color-cream-200);
+}
+.farm-button[data-tone="danger"] {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.farm-button:disabled {
+  background: var(--color-cream-200);
+  color: var(--color-text-mute);
+  border-color: var(--color-border);
+  box-shadow: none;
+  transform: none;
+}
+.farm-toggle {
+  background: var(--color-cream-300);
+  border: 2px solid var(--color-frame);
+  border-radius: 3px;
+}
+.farm-toggle[aria-checked="true"] {
+  background: var(--color-action);
+}
+.farm-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.farm-toggle__knob {
+  background: var(--color-field);
+  border-radius: 1px;
+  box-shadow: none;
+}
+.manager-layout {
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+}
+.manager-settings .farm-card {
+  background: var(--color-surface);
+  padding: 18px 15px;
+}
+.manager-kpis {
+  gap: 16px;
+}
+.manager-kpi-label {
+  font-size: 20px;
+  line-height: 1.05;
+}
+.manager-kpi strong {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.manager-tabs {
+  gap: 5px;
+  border-bottom: 2px solid var(--color-frame);
+}
+.manager-tabs button {
+  font-size: 22px;
+  line-height: 1.05;
+  border: 2px solid transparent;
+  border-radius: 4px 4px 0 0;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.manager-tabs button[aria-pressed="true"] {
+  background: var(--color-surface);
+  border-color: var(--color-frame);
+  border-bottom-color: var(--color-surface);
+  color: var(--color-text);
+}
+.planting-plan.farm-card {
+  border-color: var(--color-frame);
+  padding: 0;
+}
+.planting-plan > .section-title {
+  background: var(--color-plan);
+  border-radius: 2px 2px 0 0;
+  border-bottom: 2px solid var(--color-frame);
+  padding: 16px 18px;
+}
+.planting-plan > .section-title .t-h2 {
+  color: var(--color-plan-text);
+  font-size: 30px;
+}
+.plan-commit-effect {
+  font-size: 19px;
+  line-height: 1.05;
+  color: var(--color-plan-detail);
+}
+.planting-plan .plan-apply:not(:disabled) {
+  background: var(--color-action);
+  color: var(--color-on-action);
+  border-color: var(--color-frame);
+}
+.planting-plan .plan-apply:not(:disabled):hover {
+  background: var(--color-action-hover);
+}
+.planting-plan .plan-apply:focus-visible {
+  outline-color: var(--color-focus);
+}
+.planting-plan .allocation-crop > span {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+}
+.planting-plan .allocation-crop .game-icon {
+  width: 48px;
+  height: 48px;
+}
+.planting-plan .allocation-crop .t-h3 {
+  font-size: 30px;
+}
+.allocation-numbers dt,
+.allocation-numbers small,
+.allocation-bottom,
+.plan-balance {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.allocation-numbers dd {
+  font-size: 26px;
+}
+.planting-plan .allocation-profit {
+  font-size: 32px;
+  font-weight: 400;
+}
+.allocation-bottom {
+  border-color: var(--color-border);
+}
+.planting-plan .plan-balance {
+  border-radius: 0 0 2px 2px;
+  background: var(--color-cream-100);
+  border-color: var(--color-border);
+}
+.manager-details summary {
+  font-size: 22px;
+}
+.stock-row,
+.manager-alternative,
+.manager-status,
+.planner-warnings,
+.manager-empty,
+.task-row,
+.planting-row,
+.calendar-action,
+.manager-table-wrap .farm-table {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.manager-status,
+.planner-warnings,
+.manager-alternative,
+.machine-card {
+  border-radius: 3px;
+}
+.manager-tasks .task-icon,
+.planting-list .task-icon,
+.calendar-action .task-icon {
+  display: inline-flex;
+  align-items: center;
+}
+.machine-card > strong {
+  font-size: 32px;
+}
+.manager-calendar-day,
+.calendar-cell {
+  border-radius: 2px;
+  border: 1px solid var(--color-border);
+  font-size: 23px;
+}
+.calendar-weekday,
+.calendar-legend {
+  font-size: 19px;
+}
+.manager-calendar-day[aria-pressed="true"] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-focus);
+  box-shadow: none;
+}
+.manager-calendar-day[data-today="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.farm-table {
+  font-size: 22px;
+}
+.farm-table thead th {
+  font-size: 19px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.farm-pill,
+.crop-pick .farm-pill {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.1;
+  border-radius: 2px;
+}
+.farm-pill[data-size="md"] {
+  font-size: 20px;
+}
+.stock-total {
+  font-size: 18px;
+}
+.planting-form {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr) minmax(0, 1fr) minmax(0, .8fr);
+}
+.planting-form > *,
+.crop-select {
+  min-width: 0;
+}
+.crop-table-name,
+.processing-crop,
+.saved-plan-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.crop-tile {
+  border-radius: 3px;
+}
+.crop-hero-icon,
+.crop-pick-icon,
+.crop-card__icon {
+  border-radius: 3px;
+  background: transparent;
+}
+.profit-hero {
+  border-radius: 4px;
+  background: var(--color-plan);
+  color: var(--color-plan-text);
+  border: 2px solid var(--color-frame);
+}
+.profit-hero .t-label,
+.profit-hero .t-caption {
+  color: var(--color-plan-detail);
+}
+.profit-hero-footer {
+  border-color: var(--color-frame);
+}
+.profit-hero-footer strong {
+  font-size: 26px;
+}
+.profit-hero[data-loss="true"] {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.profit-hero[data-loss="true"] .t-label,
+.profit-hero[data-loss="true"] .t-caption {
+  color: var(--color-danger);
+}
+.profit-hero[data-loss="true"] .profit-hero-footer {
+  border-color: var(--color-danger);
+}
+.profit-amount {
+  font-size: 48px;
+  letter-spacing: 0;
+}
+.calc-ledger,
+.ledger-row,
+.calc-metrics,
+.channel-option {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.channel-option {
+  border-radius: 3px;
+  border-width: 2px;
+}
+.channel-option .t-caption {
+  font-size: 20px;
+}
+.channel-option .t-h3 {
+  font-size: 24px;
+}
+.channel-option strong {
+  font-size: 28px;
+}
+.mobile-result-bar {
+  font-size: 21px;
+  border-radius: 3px;
+  border: 2px solid var(--color-frame);
+}
+.mobile-result-bar strong {
+  font-size: 26px;
+}
+.mobile-result-bar > span:last-child {
+  font-size: 21px;
+}
+.plans-dialog {
+  padding: 22px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 15px solid transparent;
+  border-image: url("/assets/stardew/menuBorder.png") 15 / 15px / 0 stretch;
+  border-radius: 0;
+  box-shadow: 0 12px 40px #00000045;
+}
+.plans-dialog::backdrop {
+  background: var(--color-backdrop);
+  backdrop-filter: none;
+}
+.saved-plan {
+  border-radius: 3px;
+}
+.icon-button,
+.mobile-menu {
+  border-radius: 3px;
+  min-width: 40px;
+  min-height: 40px;
+}
+.skip-link {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+@media (max-width: 1200px) {
+  .app-shell {
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 14px;
+    padding: 0 14px;
+  }
+  .app-sidebar {
+    padding: 8px;
+  }
+  .app-main {
+    padding: 22px 18px;
+  }
+  .app-topbar {
+    padding: 0 18px;
+  }
+  .manager-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .allocation-numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 1100px) {
+  .manager-layout,
+  .calculator-grid,
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manager-settings {
+    display: none;
+    position: static;
+  }
+  .manager-settings[data-open="true"] {
+    display: block;
+  }
+  .manager-settings-button {
+    display: inline-flex;
+  }
+  .planting-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .planting-form > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+  .app-shell {
+    display: block;
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+  }
+  .app-workspace.game-window {
+    border: 0;
+    border-image: none;
+  }
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    width: 270px;
+    height: 100dvh;
+    padding: 18px 12px 12px;
+    max-width: calc(100vw - 40px);
+  }
+  .brand {
+    margin-top: 12px;
+  }
+  .sidebar-backdrop {
+    background: var(--color-backdrop);
+  }
+  .app-sidebar .sidebar-close {
+    top: 1px;
+    right: 1px;
+  }
+  .app-topbar {
+    height: 64px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .mobile-menu {
+    min-width: 36px;
+    padding: 5px;
+  }
+  .breadcrumb {
+    font-size: 19px;
+  }
+  .breadcrumb > .game-icon {
+    display: none;
+  }
+  .theme-quick {
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--color-frame);
+    background: var(--color-surface);
+    border-radius: 3px;
+    min-width: 40px;
+    min-height: 44px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .season-chip {
+    font-size: 20px;
+    padding: 5px;
+    gap: 4px;
+  }
+  .season-chip .game-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .topbar-right .farm-button {
+    font-size: 19px;
+    min-height: 44px;
+    padding: 5px 7px;
+  }
+  .app-main {
+    padding: 23px 12px;
+  }
+  .t-display,
+  .manager-header .t-display {
+    font-size: 36px;
+  }
+  .manager-header {
+    gap: 12px;
+  }
+  .manager-header .farm-button {
+    font-size: 19px;
+    padding: 7px 8px;
+  }
+  .channel-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .channel-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 12px;
+  }
+  .channel-option strong {
+    margin: 0;
+  }
+  .channel-option .t-caption {
+    grid-column: 1 / -1;
+  }
+  .manager-header .t-display {
+    flex-basis: 100%;
+  }
+  .farm-input,
+  .farm-select {
+    font-size: 24px;
+    min-height: 46px;
+  }
+  .manager-kpi strong {
+    font-size: 32px;
+  }
+  .manager-tabs {
+    gap: 0;
+  }
+  .manager-tabs button {
+    font-size: 21px;
+    padding: 7px 4px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .planting-plan > .section-title {
+    padding: 14px;
+    gap: 10px;
+  }
+  .planting-plan > .section-title .t-h2 {
+    font-size: 25px;
+  }
+  .plan-apply {
+    font-size: 21px;
+    padding: 7px 9px;
+  }
+  .plan-commit-effect {
+    font-size: 19px;
+    text-align: left;
+  }
+  .planting-plan .allocation-list {
+    padding: 0 14px;
+  }
+  .planting-plan .allocation-row {
+    padding: 18px 0;
+  }
+  .planting-plan .allocation-crop .t-h3 {
+    font-size: 28px;
+  }
+  .planting-plan .allocation-crop > span {
+    width: 48px;
+  }
+  .planting-plan .plan-balance {
+    padding: 14px;
+  }
+  .manager-empty {
+    flex-wrap: wrap;
+  }
+  .plans-dialog {
+    padding: 17px;
+    width: min(94vw, 540px);
+    max-height: calc(100dvh - 24px);
+  }
+  .harvest-dialog .grid-cols-2 {
+    gap: 14px 10px;
+  }
+  .crop-select__icon {
+    bottom: 11px;
+  }
+}
+@media (max-width: 500px) {
+  .app-topbar .breadcrumb {
+    display: none;
+  }
+  .app-topbar .topbar-right {
+    flex: 1;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 380px) {
+  .app-topbar {
+    padding-inline: 8px;
+  }
+  .topbar-right {
+    gap: 4px;
+  }
+  .theme-quick {
+    min-width: 36px;
+  }
+  .season-chip {
+    font-size: 19px;
+  }
+  .manager-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manager-tabs button {
+    font-size: 21px;
+    padding-inline: 2px;
+    overflow-wrap: normal;
+  }
+  .planting-plan > .section-title {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planting-plan > .section-title .t-h2 {
+    font-size: 28px;
+  }
+  .plan-apply {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}

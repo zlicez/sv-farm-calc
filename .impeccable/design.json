@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-16T12:47:08.548132Z",
+  "title": "Design System: Stardew Farm",
+  "extensions": {
+    "colorMeta": {
+      "day-action": {
+        "role": "primary",
+        "displayName": "Day Action",
+        "tonalRamp": [
+          "oklch(15% 0.09382 133.51)",
+          "oklch(26% 0.09382 133.51)",
+          "oklch(37% 0.09382 133.51)",
+          "oklch(48% 0.09382 133.51)",
+          "oklch(59% 0.09382 133.51)",
+          "oklch(70% 0.09382 133.51)",
+          "oklch(81% 0.09382 133.51)",
+          "oklch(95% 0.09382 133.51)"
+        ]
+      },
+      "day-action-hover": {
+        "role": "primary",
+        "displayName": "Day Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.08694 134.48)",
+          "oklch(26% 0.08694 134.48)",
+          "oklch(37% 0.08694 134.48)",
+          "oklch(48% 0.08694 134.48)",
+          "oklch(59% 0.08694 134.48)",
+          "oklch(70% 0.08694 134.48)",
+          "oklch(81% 0.08694 134.48)",
+          "oklch(95% 0.08694 134.48)"
+        ]
+      },
+      "day-on-action": {
+        "role": "primary",
+        "displayName": "Day On Action",
+        "tonalRamp": [
+          "oklch(15% 0.05637 91.78)",
+          "oklch(26% 0.05637 91.78)",
+          "oklch(37% 0.05637 91.78)",
+          "oklch(48% 0.05637 91.78)",
+          "oklch(59% 0.05637 91.78)",
+          "oklch(70% 0.05637 91.78)",
+          "oklch(81% 0.05637 91.78)",
+          "oklch(95% 0.05637 91.78)"
+        ]
+      },
+      "day-parchment": {
+        "role": "neutral",
+        "displayName": "Day Parchment",
+        "tonalRamp": [
+          "oklch(15% 0.08120 85.41)",
+          "oklch(26% 0.08120 85.41)",
+          "oklch(37% 0.08120 85.41)",
+          "oklch(48% 0.08120 85.41)",
+          "oklch(59% 0.08120 85.41)",
+          "oklch(70% 0.08120 85.41)",
+          "oklch(81% 0.08120 85.41)",
+          "oklch(95% 0.08120 85.41)"
+        ]
+      },
+      "day-canvas": {
+        "role": "neutral",
+        "displayName": "Day Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.09695 81.75)",
+          "oklch(26% 0.09695 81.75)",
+          "oklch(37% 0.09695 81.75)",
+          "oklch(48% 0.09695 81.75)",
+          "oklch(59% 0.09695 81.75)",
+          "oklch(70% 0.09695 81.75)",
+          "oklch(81% 0.09695 81.75)",
+          "oklch(95% 0.09695 81.75)"
+        ]
+      },
+      "day-field": {
+        "role": "neutral",
+        "displayName": "Day Field",
+        "tonalRamp": [
+          "oklch(15% 0.05430 89.91)",
+          "oklch(26% 0.05430 89.91)",
+          "oklch(37% 0.05430 89.91)",
+          "oklch(48% 0.05430 89.91)",
+          "oklch(59% 0.05430 89.91)",
+          "oklch(70% 0.05430 89.91)",
+          "oklch(81% 0.05430 89.91)",
+          "oklch(95% 0.05430 89.91)"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05233 42.72)",
+          "oklch(26% 0.05233 42.72)",
+          "oklch(37% 0.05233 42.72)",
+          "oklch(48% 0.05233 42.72)",
+          "oklch(59% 0.05233 42.72)",
+          "oklch(70% 0.05233 42.72)",
+          "oklch(81% 0.05233 42.72)",
+          "oklch(95% 0.05233 42.72)"
+        ]
+      },
+      "day-secondary-ink": {
+        "role": "neutral",
+        "displayName": "Day Secondary Ink",
+        "tonalRamp": [
+          "oklch(15% 0.06114 57.16)",
+          "oklch(26% 0.06114 57.16)",
+          "oklch(37% 0.06114 57.16)",
+          "oklch(48% 0.06114 57.16)",
+          "oklch(59% 0.06114 57.16)",
+          "oklch(70% 0.06114 57.16)",
+          "oklch(81% 0.06114 57.16)",
+          "oklch(95% 0.06114 57.16)"
+        ]
+      },
+      "day-frame": {
+        "role": "neutral",
+        "displayName": "Day Frame",
+        "tonalRamp": [
+          "oklch(15% 0.08773 52.21)",
+          "oklch(26% 0.08773 52.21)",
+          "oklch(37% 0.08773 52.21)",
+          "oklch(48% 0.08773 52.21)",
+          "oklch(59% 0.08773 52.21)",
+          "oklch(70% 0.08773 52.21)",
+          "oklch(81% 0.08773 52.21)",
+          "oklch(95% 0.08773 52.21)"
+        ]
+      },
+      "day-frame-highlight": {
+        "role": "neutral",
+        "displayName": "Day Frame Highlight",
+        "tonalRamp": [
+          "oklch(15% 0.10241 85.66)",
+          "oklch(26% 0.10241 85.66)",
+          "oklch(37% 0.10241 85.66)",
+          "oklch(48% 0.10241 85.66)",
+          "oklch(59% 0.10241 85.66)",
+          "oklch(70% 0.10241 85.66)",
+          "oklch(81% 0.10241 85.66)",
+          "oklch(95% 0.10241 85.66)"
+        ]
+      },
+      "day-focus": {
+        "role": "secondary",
+        "displayName": "Day Focus",
+        "tonalRamp": [
+          "oklch(15% 0.09245 243.96)",
+          "oklch(26% 0.09245 243.96)",
+          "oklch(37% 0.09245 243.96)",
+          "oklch(48% 0.09245 243.96)",
+          "oklch(59% 0.09245 243.96)",
+          "oklch(70% 0.09245 243.96)",
+          "oklch(81% 0.09245 243.96)",
+          "oklch(95% 0.09245 243.96)"
+        ]
+      },
+      "day-plan": {
+        "role": "neutral",
+        "displayName": "Day Plan",
+        "tonalRamp": [
+          "oklch(15% 0.10134 78.30)",
+          "oklch(26% 0.10134 78.30)",
+          "oklch(37% 0.10134 78.30)",
+          "oklch(48% 0.10134 78.30)",
+          "oklch(59% 0.10134 78.30)",
+          "oklch(70% 0.10134 78.30)",
+          "oklch(81% 0.10134 78.30)",
+          "oklch(95% 0.10134 78.30)"
+        ]
+      },
+      "night-action": {
+        "role": "primary",
+        "displayName": "Night Action",
+        "tonalRamp": [
+          "oklch(15% 0.10274 121.02)",
+          "oklch(26% 0.10274 121.02)",
+          "oklch(37% 0.10274 121.02)",
+          "oklch(48% 0.10274 121.02)",
+          "oklch(59% 0.10274 121.02)",
+          "oklch(70% 0.10274 121.02)",
+          "oklch(81% 0.10274 121.02)",
+          "oklch(95% 0.10274 121.02)"
+        ]
+      },
+      "night-action-hover": {
+        "role": "primary",
+        "displayName": "Night Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.08666 120.07)",
+          "oklch(26% 0.08666 120.07)",
+          "oklch(37% 0.08666 120.07)",
+          "oklch(48% 0.08666 120.07)",
+          "oklch(59% 0.08666 120.07)",
+          "oklch(70% 0.08666 120.07)",
+          "oklch(81% 0.08666 120.07)",
+          "oklch(95% 0.08666 120.07)"
+        ]
+      },
+      "night-on-action": {
+        "role": "primary",
+        "displayName": "Night On Action",
+        "tonalRamp": [
+          "oklch(15% 0.03763 144.57)",
+          "oklch(26% 0.03763 144.57)",
+          "oklch(37% 0.03763 144.57)",
+          "oklch(48% 0.03763 144.57)",
+          "oklch(59% 0.03763 144.57)",
+          "oklch(70% 0.03763 144.57)",
+          "oklch(81% 0.03763 144.57)",
+          "oklch(95% 0.03763 144.57)"
+        ]
+      },
+      "night-parchment": {
+        "role": "neutral",
+        "displayName": "Night Parchment",
+        "tonalRamp": [
+          "oklch(15% 0.05059 266.68)",
+          "oklch(26% 0.05059 266.68)",
+          "oklch(37% 0.05059 266.68)",
+          "oklch(48% 0.05059 266.68)",
+          "oklch(59% 0.05059 266.68)",
+          "oklch(70% 0.05059 266.68)",
+          "oklch(81% 0.05059 266.68)",
+          "oklch(95% 0.05059 266.68)"
+        ]
+      },
+      "night-canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.04374 264.94)",
+          "oklch(26% 0.04374 264.94)",
+          "oklch(37% 0.04374 264.94)",
+          "oklch(48% 0.04374 264.94)",
+          "oklch(59% 0.04374 264.94)",
+          "oklch(70% 0.04374 264.94)",
+          "oklch(81% 0.04374 264.94)",
+          "oklch(95% 0.04374 264.94)"
+        ]
+      },
+      "night-field": {
+        "role": "neutral",
+        "displayName": "Night Field",
+        "tonalRamp": [
+          "oklch(15% 0.04472 263.32)",
+          "oklch(26% 0.04472 263.32)",
+          "oklch(37% 0.04472 263.32)",
+          "oklch(48% 0.04472 263.32)",
+          "oklch(59% 0.04472 263.32)",
+          "oklch(70% 0.04472 263.32)",
+          "oklch(81% 0.04472 263.32)",
+          "oklch(95% 0.04472 263.32)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05744 85.03)",
+          "oklch(26% 0.05744 85.03)",
+          "oklch(37% 0.05744 85.03)",
+          "oklch(48% 0.05744 85.03)",
+          "oklch(59% 0.05744 85.03)",
+          "oklch(70% 0.05744 85.03)",
+          "oklch(81% 0.05744 85.03)",
+          "oklch(95% 0.05744 85.03)"
+        ]
+      },
+      "night-secondary-ink": {
+        "role": "neutral",
+        "displayName": "Night Secondary Ink",
+        "tonalRamp": [
+          "oklch(15% 0.03629 87.08)",
+          "oklch(26% 0.03629 87.08)",
+          "oklch(37% 0.03629 87.08)",
+          "oklch(48% 0.03629 87.08)",
+          "oklch(59% 0.03629 87.08)",
+          "oklch(70% 0.03629 87.08)",
+          "oklch(81% 0.03629 87.08)",
+          "oklch(95% 0.03629 87.08)"
+        ]
+      },
+      "night-frame": {
+        "role": "neutral",
+        "displayName": "Night Frame",
+        "tonalRamp": [
+          "oklch(15% 0.06726 68.25)",
+          "oklch(26% 0.06726 68.25)",
+          "oklch(37% 0.06726 68.25)",
+          "oklch(48% 0.06726 68.25)",
+          "oklch(59% 0.06726 68.25)",
+          "oklch(70% 0.06726 68.25)",
+          "oklch(81% 0.06726 68.25)",
+          "oklch(95% 0.06726 68.25)"
+        ]
+      },
+      "night-frame-highlight": {
+        "role": "neutral",
+        "displayName": "Night Frame Highlight",
+        "tonalRamp": [
+          "oklch(15% 0.04467 266.16)",
+          "oklch(26% 0.04467 266.16)",
+          "oklch(37% 0.04467 266.16)",
+          "oklch(48% 0.04467 266.16)",
+          "oklch(59% 0.04467 266.16)",
+          "oklch(70% 0.04467 266.16)",
+          "oklch(81% 0.04467 266.16)",
+          "oklch(95% 0.04467 266.16)"
+        ]
+      },
+      "night-focus": {
+        "role": "secondary",
+        "displayName": "Night Focus",
+        "tonalRamp": [
+          "oklch(15% 0.11253 87.44)",
+          "oklch(26% 0.11253 87.44)",
+          "oklch(37% 0.11253 87.44)",
+          "oklch(48% 0.11253 87.44)",
+          "oklch(59% 0.11253 87.44)",
+          "oklch(70% 0.11253 87.44)",
+          "oklch(81% 0.11253 87.44)",
+          "oklch(95% 0.11253 87.44)"
+        ]
+      },
+      "night-plan": {
+        "role": "neutral",
+        "displayName": "Night Plan",
+        "tonalRamp": [
+          "oklch(15% 0.05124 264.90)",
+          "oklch(26% 0.05124 264.90)",
+          "oklch(37% 0.05124 264.90)",
+          "oklch(48% 0.05124 264.90)",
+          "oklch(59% 0.05124 264.90)",
+          "oklch(70% 0.05124 264.90)",
+          "oklch(81% 0.05124 264.90)",
+          "oklch(95% 0.05124 264.90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main screen titles; 36px on phones."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Secondary page headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and native editable fields."
+      },
+      "copy": {
+        "displayName": "Copy",
+        "purpose": "General application copy."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Supporting values and notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Short field labels without forced uppercase."
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "Main calculator amount."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-inset",
+        "value": "inset 0 0 0 2px var(--color-frame-light)",
+        "purpose": "Inner card edge."
+      },
+      {
+        "name": "field-inset",
+        "value": "inset 0 2px 0 var(--color-border)",
+        "purpose": "Recessed editable control."
+      },
+      {
+        "name": "button-edge",
+        "value": "inset 0 2px 0 #ffffff29, 0 2px 0 var(--color-frame)",
+        "purpose": "Tactile control at rest."
+      },
+      {
+        "name": "button-pressed",
+        "value": "inset 0 1px 0 #ffffff19",
+        "purpose": "Pressed button with 2px downward movement."
+      },
+      {
+        "name": "dialog",
+        "value": "0 12px 40px #00000045",
+        "purpose": "Dialog separation from the backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dialog reveal and mobile drawer."
+      },
+      {
+        "name": "control-feedback",
+        "value": "150ms",
+        "purpose": "Button background and transform; input border."
+      },
+      {
+        "name": "selection-feedback",
+        "value": "120ms var(--ease-ui)",
+        "purpose": "Manager tabs and calendar background."
+      },
+      {
+        "name": "dialog-reveal",
+        "value": "160ms var(--ease-ui)",
+        "purpose": "Opacity 0.8 to 1, translateY 5px to 0."
+      },
+      {
+        "name": "drawer",
+        "value": "200ms var(--ease-ui)",
+        "purpose": "Mobile navigation transform."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Disable animation and transition when prefers-reduced-motion is reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shell-compact",
+        "value": "1200px"
+      },
+      {
+        "name": "single-column",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "compact-topbar",
+        "value": "500px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Existing labeled action; live semantic properties follow the selected theme.",
+      "html": "<button class=\"ds-button-primary\">Применить план</button>",
+      "css": ".ds-button-primary{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border:2px solid var(--color-frame);border-radius:3px;font-size:23px;font-weight:400;line-height:1.05;box-shadow:inset 0 2px 0 #ffffff29,0 2px 0 var(--color-frame);transition:background 150ms,transform 150ms;cursor:pointer;background:var(--color-action);color:var(--color-on-action);}.ds-button-primary:not(:disabled):hover{background:var(--color-action-hover);}.ds-button-primary:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;}.ds-button-primary:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff19;}.ds-button-primary:disabled{background:var(--color-cream-200);color:var(--color-text-mute);border-color:var(--color-border);box-shadow:none;transform:none;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Existing labeled action; live semantic properties follow the selected theme.",
+      "html": "<button class=\"ds-button-ghost\">Параметры</button>",
+      "css": ".ds-button-ghost{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border:2px solid var(--color-frame);border-radius:3px;font-size:23px;font-weight:400;line-height:1.05;box-shadow:inset 0 2px 0 #ffffff29,0 2px 0 var(--color-frame);transition:background 150ms,transform 150ms;cursor:pointer;background:var(--color-surface);color:var(--color-text);}.ds-button-ghost:not(:disabled):hover{background:var(--color-cream-200);}.ds-button-ghost:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;}.ds-button-ghost:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff19;}.ds-button-ghost:disabled{background:var(--color-cream-200);color:var(--color-text-mute);border-color:var(--color-border);box-shadow:none;transform:none;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Existing labeled action; live semantic properties follow the selected theme.",
+      "html": "<button class=\"ds-button-danger\">Удалить план</button>",
+      "css": ".ds-button-danger{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border:2px solid var(--color-frame);border-radius:3px;font-size:23px;font-weight:400;line-height:1.05;box-shadow:inset 0 2px 0 #ffffff29,0 2px 0 var(--color-frame);transition:background 150ms,transform 150ms;cursor:pointer;background:var(--color-danger-bg);color:var(--color-danger);}.ds-button-danger:not(:disabled):hover{background:var(--color-action-hover);}.ds-button-danger:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;}.ds-button-danger:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff19;}.ds-button-danger:disabled{background:var(--color-cream-200);color:var(--color-text-mute);border-color:var(--color-border);box-shadow:none;transform:none;cursor:not-allowed;}@media(prefers-reduced-motion:reduce){.ds-button-danger{transition:none;}}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Linked label and inset editable surface.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-farm-name\">Название фермы</label><input class=\"ds-field\" id=\"ds-farm-name\" value=\"Солнечная ферма\" />",
+      "css": ".ds-field-label{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;display:block;margin-bottom:4px;font-size:18px;color:var(--color-text-2);}.ds-field{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;width:100%;min-width:0;min-height:46px;border:2px solid var(--color-frame);border-radius:3px;background:var(--color-field);color:var(--color-text);font-size:24px;line-height:1.1;padding:8px 10px;box-shadow:inset 0 2px 0 var(--color-border);transition:border-color 150ms;}.ds-field:hover{border-color:var(--color-leaf-300);}.ds-field:focus{border-color:var(--color-leaf-600);outline:3px solid var(--color-focus);outline-offset:3px;}.ds-field[aria-invalid=\"true\"]{border-color:var(--color-danger);}.ds-field:disabled{background:var(--color-cream-200);}@media(prefers-reduced-motion:reduce){.ds-field{transition:none;}}"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Labeled page navigation with a visible selected state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Разделы\"><button class=\"ds-nav-item\" aria-current=\"page\">Управление фермой</button><button class=\"ds-nav-item\">Калькулятор</button></nav>",
+      "css": ".ds-nav{display:grid;gap:7px;}.ds-nav-item{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;text-align:left;color:var(--color-text);background:transparent;font-size:22px;line-height:1.05;min-height:48px;padding:7px 4px;border:2px solid transparent;border-radius:3px;cursor:pointer;}.ds-nav-item:hover{background:var(--color-cream-200);}.ds-nav-item[aria-current=\"page\"]{background:var(--color-leaf-100);border-color:var(--color-leaf-600);color:var(--color-leaf-700);}.ds-nav-item:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "A text status, using the existing leaf foreground and background pair.",
+      "html": "<span class=\"ds-pill\">Готово</span>",
+      "css": ".ds-pill{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;font-size:18px;font-weight:400;line-height:1.1;border:1px solid transparent;border-radius:2px;white-space:nowrap;color:var(--color-leaf-700);background:var(--color-leaf-100);}"
+    },
+    {
+      "name": "Working Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A framed group of useful fields, actions, or results.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">План посадки</h2><p class=\"ds-card-copy\">Фасоль · 16 грядок</p></section>",
+      "css": ".ds-card{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;padding:18px;border:2px solid var(--color-frame);border-radius:4px;background:var(--color-surface);color:var(--color-text);box-shadow:inset 0 0 0 2px var(--color-frame-light);}.ds-card-title{margin:0;font-size:28px;line-height:1.1;font-weight:650;}.ds-card-copy{margin:8px 0 0;font-size:23px;line-height:1.2;color:var(--color-text-2);}"
+    },
+    {
+      "name": "Theme Picker",
+      "kind": "custom",
+      "refersTo": "theme-picker",
+      "description": "Native selection for system, light, or dark preference.",
+      "html": "<div class=\"ds-theme\"><label class=\"ds-theme-label\" for=\"ds-theme-select\">Тема</label><select class=\"ds-theme-select\" id=\"ds-theme-select\"><option>Как в системе</option><option>Светлая</option><option>Тёмная</option></select></div>",
+      "css": ".ds-theme{display:grid;gap:5px;}.ds-theme-label{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;font-size:20px;color:var(--color-text-2);}.ds-theme-select{font-family:var(--font-sans,\"Stardew Valley\",\"Segoe UI\",sans-serif);font-synthesis:none;width:100%;min-width:0;min-height:46px;border:2px solid var(--color-frame);border-radius:3px;background:var(--color-field);color:var(--color-text);font-size:23px;line-height:1.1;padding:8px 27px 8px 10px;box-shadow:inset 0 2px 0 var(--color-border);transition:border-color 150ms;}.ds-theme-select:hover{border-color:var(--color-leaf-300);}.ds-theme-select:focus{border-color:var(--color-leaf-600);outline:3px solid var(--color-focus);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-theme-select{transition:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stardew Valley farm journal",
+    "overview": "The user chose the original game's visual world: local item sprites, game-derived Cyrillic glyphs, parchment, and pixel frames.\nThe day theme uses warm paper and brown ink. The night theme uses blue surfaces and warm, pale text.\n\nThis is a working application with compact navigation, labeled controls, and visible calculation results.\nThe game materials give it character without replacing information or actions with decoration.",
+    "keyCharacteristics": [
+      "Original local game artwork with documented provenance.",
+      "One pixel typeface, sized for its small source glyphs.",
+      "Semantic day and night colors across every screen.",
+      "Framed working surfaces and tactile controls.",
+      "Short Russian labels and clear distinctions between forecast and recorded stock."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "Components consume semantic CSS properties; theme changes replace values, not component markup.",
+        "section": "colors"
+      },
+      {
+        "name": "The Visible State Rule",
+        "body": "Pair status color with a label, number, icon, or accessible state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pixel Legibility Rule",
+        "body": "Size by the rendered glyphs, not conventional UI font numbers; do not restore the old tiny captions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Game Material Rule",
+        "body": "Wood frames, pixel edges, and small offset control shadows belong to the user-selected game world.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the shared semantic theme properties in both themes.",
+      "**Do** use original local sprites through GameIcon and preserve their pixels.",
+      "**Do** retain the game-derived Cyrillic font and its readable size ramp.",
+      "**Do** give controls visible labels, clear focus, and adequate touch targets.",
+      "**Do** keep calculations, costs, dates, and actions visually connected.",
+      "**Do** distinguish forecast values from recorded stock."
+    ],
+    "donts": [
+      "**Don't** restore the superseded Georgia, tiny-caption, or large-radius styling.",
+      "**Don't** replace available item sprites with emoji.",
+      "**Don't** add explanatory or decorative blocks without an action or useful result.",
+      "**Don't** add arbitrary colors that bypass the day/night semantic pairs.",
+      "**Don't** distort game artwork or use it behind readable working content."
+    ]
+  }
+}

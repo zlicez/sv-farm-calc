@@ -20,6 +20,17 @@ export function pct(n: number, fractionDigits = 0): string {
 export function days(n: number): string {
   return `${n.toFixed(0)} д.`;
 }
+export function plotCount(value: number): string {
+  const ending =
+    value % 100 >= 11 && value % 100 <= 14
+      ? "грядок"
+      : value % 10 === 1
+        ? "грядка"
+        : value % 10 >= 2 && value % 10 <= 4
+          ? "грядки"
+          : "грядок";
+  return `${value.toLocaleString("ru-RU")} ${ending}`;
+}
 
 export function dayLabel(day: number | null, seasonLength = 28): string {
   if (day === null) return "—";

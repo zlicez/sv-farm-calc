@@ -28,8 +28,16 @@ interface AlertProps {
  *  по всем экранам — заменяет самодельные «div c рамкой». */
 export function Alert({ tone = "info", title, children, action }: AlertProps) {
   return (
-    <div className="farm-alert" data-tone={tone} role={tone === "danger" ? "alert" : "status"}>
-      <span className="shrink-0 mt-0.5" style={{ color: ICON_COLOR[tone] }} aria-hidden="true">
+    <div
+      className="farm-alert"
+      data-tone={tone}
+      role={tone === "danger" ? "alert" : "status"}
+    >
+      <span
+        className="shrink-0 mt-0.5"
+        style={{ color: ICON_COLOR[tone] }}
+        aria-hidden="true"
+      >
         {ICONS[tone]}
       </span>
       <div className="flex-1 text-sm leading-snug">

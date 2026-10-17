@@ -3,7 +3,8 @@ import { type ButtonHTMLAttributes, type ReactNode } from "react";
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   /** Визуальный тон. */
-  tone?: "primary" | "primary-light" | "ghost" | "danger" | "success" | "warning";
+  tone?:
+    "primary" | "primary-light" | "ghost" | "danger" | "success" | "warning";
   /** Размер. */
   size?: "sm" | "md" | "lg";
   /** Иконка слева (lucide или другой ReactNode). */
@@ -30,16 +31,29 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
+      {...rest}
       data-tone={tone}
       data-size={size}
       data-loading={loading ? "true" : undefined}
       disabled={disabled || loading}
+      aria-busy={loading || rest["aria-busy"]}
       className={`farm-button ${block ? "w-full" : ""} ${className}`}
-      {...rest}
     >
-      {loading ? <span className="farm-button__spinner" aria-hidden="true" /> : iconLeft}
+      {loading ? (
+        <span className="farm-button__spinner" aria-hidden="true" />
+      ) : (
+        iconLeft && (
+          <span className="farm-button__icon" aria-hidden="true">
+            {iconLeft}
+          </span>
+        )
+      )}
       <span>{children}</span>
-      {iconRight}
+      {iconRight && (
+        <span className="farm-button__icon" aria-hidden="true">
+          {iconRight}
+        </span>
+      )}
     </button>
   );
 }

@@ -5,13 +5,11 @@ import { CropCalculatorPage } from "@/pages/CropCalculatorPage";
 import { ProcessingPage } from "@/pages/ProcessingPage";
 import { SeedBudgetPage } from "@/pages/SeedBudgetPage";
 import { EncyclopediaPage } from "@/pages/EncyclopediaPage";
+import { FarmProvider } from "./FarmContext";
+import { ThemeProvider } from "./ThemeContext";
 
 export type PageId =
-  | "dashboard"
-  | "calculator"
-  | "processing"
-  | "budget"
-  | "encyclopedia";
+  "dashboard" | "calculator" | "processing" | "budget" | "encyclopedia";
 
 const VALID: PageId[] = [
   "dashboard",
@@ -28,6 +26,9 @@ function readHash(): PageId {
 
 export default function App() {
   const [page, setPage] = useState<PageId>(() => readHash());
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
 
   // Sync with hash (так шаринг и кнопка «назад» в браузере работают сразу).
   useEffect(() => {
@@ -42,12 +43,16 @@ export default function App() {
   };
 
   return (
-    <AppShell current={page} onNavigate={navigate}>
-      {page === "dashboard" && <Dashboard onNavigate={navigate} />}
-      {page === "calculator" && <CropCalculatorPage />}
-      {page === "processing" && <ProcessingPage />}
-      {page === "budget" && <SeedBudgetPage />}
-      {page === "encyclopedia" && <EncyclopediaPage />}
-    </AppShell>
+    <ThemeProvider>
+      <FarmProvider>
+        <AppShell current={page} onNavigate={navigate}>
+          {page === "dashboard" && <Dashboard onNavigate={navigate} />}
+          {page === "calculator" && <CropCalculatorPage />}
+          {page === "processing" && <ProcessingPage />}
+          {page === "budget" && <SeedBudgetPage />}
+          {page === "encyclopedia" && <EncyclopediaPage />}
+        </AppShell>
+      </FarmProvider>
+    </ThemeProvider>
   );
 }

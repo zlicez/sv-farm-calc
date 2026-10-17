@@ -1,0 +1,6 @@
+Manual detector: impeccable detect src
+56 files scanned with regex matching only (.css, .ts, .tsx).
+No findings from supported static rules. Parsed-page tiny-text and low-contrast rules did not run.
+Independent browser inspection checked five pages, computed type sizes, desktop/mobile layout and both themes.
+A separate semantic contrast audit found loss-panel and neutral-pill defects; both were corrected.
+One subsequent narrow-screen correction reduced topbar width at 320px. No second detector pass was run.

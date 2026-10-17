@@ -1,297 +1,524 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { CROPS, findCrop } from "@/data/crops";
+import { useFarm, numericInput, SEASON_LABELS } from "@/app/FarmContext";
+import { FarmFactors } from "@/components/farm/FarmFactors";
+import { usePersistentState } from "@/lib/utils/storage";
 import { calcSeedBudget } from "@/lib/formulas/seedBudget";
+import {
+  availableFarmPlots,
+  availableSeedOffer,
+} from "@/lib/formulas/farmPlanner";
 import type { ProcessingType, Season } from "@/types/crop";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
-import { Stat } from "@/components/ui/Stat";
 import { Select, Toggle } from "@/components/ui/Select";
+import { CropSelect } from "@/components/ui/CropSelect";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { NumberField } from "@/components/ui/Input";
-import { Pill, SeasonBadge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
-import { dayLabel, gold, goldPerDay, pct } from "@/lib/utils/format";
-import { Wallet, Calculator, Sliders, ChevronDown } from "lucide-react";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { gold, goldPerDay, plotCount } from "@/lib/utils/format";
+import { downloadCsv } from "@/lib/utils/csv";
+import { ArrowUpRight, Download } from "lucide-react";
 
+const SEASONS = ["spring", "summer", "fall", "winter"];
+const SEASON_FORMS = ["весны", "лета", "осени", "зимы"];
+function farmDate(day: number | null, calendarSeason: string, year: number) {
+  if (day === null) return "—";
+  const seasonIndex = Math.max(0, SEASONS.indexOf(calendarSeason));
+  const offset = Math.floor((day - 1) / 28);
+  const actualYear = year + Math.floor((seasonIndex + offset) / 4);
+  return `${((day - 1) % 28) + 1} ${SEASON_FORMS[(seasonIndex + offset) % 4]}${actualYear !== year ? `, год ${actualYear}` : ""}`;
+}
 export function SeedBudgetPage() {
-  const [budget, setBudget] = useState(1000);
-  const [season, setSeason] = useState<Season>("spring");
-  const [plantDay, setPlantDay] = useState(1);
-  const [seasonLength, setSeasonLength] = useState(28);
-  const [plots, setPlots] = useState(50);
-  const [cropId, setCropId] = useState<string | "auto">("auto");
-  const [tiller, setTiller] = useState(true);
-  const [artisan, setArtisan] = useState(false);
-  const [processing, setProcessing] = useState<ProcessingType>("raw");
-  const [considerRegrowth, setConsiderRegrowth] = useState(true);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-
+  const { farm, updateFarm, plantings } = useFarm();
+  const date = (day: number | null) =>
+    farmDate(day, farm.calendarSeason, farm.year);
+  const { budget, season, plantDay, plots, processing, year } = farm;
+  const freePlots = availableFarmPlots(farm, plantings);
+  const [cropId, setCropId] = usePersistentState<string>(
+    "stardew-farm:budget:crop",
+    "auto",
+    (value): value is string =>
+      typeof value === "string" && (value === "auto" || !!findCrop(value)),
+  );
+  const [considerRegrowth, setConsiderRegrowth] = usePersistentState(
+    "stardew-farm:budget:regrowth",
+    true,
+    (value): value is boolean => typeof value === "boolean",
+  );
+  const greenhouse = season === "any";
+  const horizonDays = greenhouse ? 112 : 29 - plantDay;
+  const inputs = useMemo(
+    () => ({
+      ...farm,
+      cropId,
+      seasonLength: 28,
+      availablePlots: freePlots,
+      considerRegrowth,
+      greenhouse,
+      horizonDays,
+    }),
+    [farm, cropId, freePlots, considerRegrowth, greenhouse, horizonDays],
+  );
+  const candidates = useMemo(
+    () =>
+      CROPS.filter(
+        (crop) =>
+          (greenhouse || crop.seasons.includes(season)) &&
+          (crop.yearAvailable ?? 1) <= year &&
+          crop.seedPrice > 0 &&
+          crop.seedAvailability !== "found" &&
+          (considerRegrowth || crop.regrowthDays === null) &&
+          (processing === "raw" || crop.processing[processing].available) &&
+          availableSeedOffer(crop.id, farm) !== null,
+      ),
+    [greenhouse, season, year, considerRegrowth, processing, farm],
+  );
+  useEffect(() => {
+    if (cropId !== "auto" && !candidates.some((crop) => crop.id === cropId))
+      setCropId("auto");
+  }, [candidates, cropId, setCropId]);
+  const alternatives = useMemo(
+    () =>
+      candidates
+        .map((item) => ({
+          crop: item,
+          result: calcSeedBudget({ ...inputs, cropId: item.id }),
+        }))
+        .filter(
+          (
+            item,
+          ): item is {
+            crop: (typeof CROPS)[number];
+            result: NonNullable<ReturnType<typeof calcSeedBudget>>;
+          } => item.result !== null,
+        )
+        .sort((a, b) => b.result.profit.netProfit - a.result.profit.netProfit)
+        .slice(0, 5),
+    [candidates, inputs],
+  );
   const result = useMemo(
     () =>
-      calcSeedBudget({
-        budget,
-        season,
-        plantDay,
-        seasonLength,
-        availablePlots: plots,
-        cropId,
-        tillerBonus: tiller,
-        artisanBonus: artisan,
-        processing,
-        considerRegrowth,
-      }),
-    [budget, season, plantDay, seasonLength, plots, cropId, tiller, artisan, processing, considerRegrowth],
+      cropId === "auto"
+        ? (alternatives.find((item) => item.result.profit.netProfit > 0)
+            ?.result ?? null)
+        : candidates.some((item) => item.id === cropId)
+          ? calcSeedBudget(inputs)
+          : null,
+    [cropId, alternatives, candidates, inputs],
   );
-
   const crop = result ? findCrop(result.cropId) : null;
-
-  const alternatives = useMemo(() => {
-    return CROPS.filter((c) => c.seasons.includes(season) || c.seasons.includes("any"))
-      .filter((c) => (considerRegrowth ? true : c.regrowthDays === null))
-      .map((c) => {
-        const r = calcSeedBudget({
-          budget,
-          season,
-          plantDay,
-          seasonLength,
-          availablePlots: plots,
-          cropId: c.id,
-          tillerBonus: tiller,
-          artisanBonus: artisan,
-          processing,
-          considerRegrowth,
-        });
-        return r ? { id: c.id, r } : null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => b!.r.profit.netProfit - a!.r.profit.netProfit)
-      .slice(0, 5)
-      .map((x) => x!);
-  }, [budget, season, plantDay, seasonLength, plots, tiller, artisan, processing, considerRegrowth]);
+  const openCalculator = () => {
+    if (!result) return;
+    updateFarm({
+      cropId: result.cropId,
+      calculatorPlots: result.plotsUsed,
+      spanSeasons: false,
+    });
+    window.location.hash = "calculator";
+  };
+  const exportPlan = () => {
+    if (!result || !crop) return;
+    downloadCsv(
+      "stardew-seed-plan.csv",
+      ["Параметр", "Значение"],
+      [
+        ["Культура", crop.nameRu],
+        ["Сезон", SEASON_LABELS[season]],
+        ["День посадки", plantDay],
+        ["Период (дни)", horizonDays],
+        ["Бюджет (g)", budget],
+        ["Грядок", result.plotsUsed],
+        ["Семена для первой посадки", result.plotsUsed],
+        ["Семена для повторных посадок", result.seedsToBuy - result.plotsUsed],
+        ["Стоимость семян (g)", result.profit.seedCostTotal],
+        ["Удобрение", farm.fertilizer],
+        ["Стоимость удобрений (g)", result.profit.fertilizerCostTotal],
+        ["Резерв на план (g)", result.budgetSpent],
+        ["Свободный остаток (g)", result.budgetLeft],
+        ["Качество", farm.qualityMode],
+        ["Банок", farm.jars],
+        ["Бочек", farm.kegs],
+        ["Выручка (g)", result.profit.revenueTotal],
+        ["Чистая прибыль (g)", result.profit.netProfit],
+        ["Первый доход", result.profit.firstIncomeDay],
+        ["Дни сборов", result.profit.harvestDays.join(", ")],
+        ["Канал продажи", processing],
+      ],
+    );
+  };
 
   return (
-    <div className="grid gap-6">
-      <header>
-        <h1 className="t-display flex items-center gap-2">
-          <Wallet /> Закупка семян под бюджет
-        </h1>
-        <p className="t-body mt-1 max-w-prose">
-          Введите бюджет — приложение само подберёт самую прибыльную культуру для сезона
-          и покажет, сколько семян купить и сколько вы заработаете.
-        </p>
+    <div className="grid gap-5">
+      <header className="page-header">
+        <h1 className="t-display">План закупки</h1>
       </header>
-
-      <div className="grid lg:grid-cols-[420px_1fr] gap-4 items-start">
-        {/* ─── Inputs ─── */}
-        <Card title="Параметры" icon={<Calculator size={18} />}>
-          <div className="grid gap-3">
-            {/* Главное — бюджет и сезон */}
+      <div className="planner-grid grid gap-5 lg:grid-cols-[minmax(280px,350px)_minmax(0,1fr)] items-start">
+        <Card>
+          <div className="grid gap-4">
             <NumberField
               label="Бюджет"
               unit="g"
               min={0}
+              max={100000000}
+              step={50}
               value={budget}
-              onChange={(e) => setBudget(Math.max(0, +e.target.value || 0))}
+              onChange={(e) =>
+                updateFarm({
+                  budget: numericInput(e.target.value, 0, 100000000),
+                })
+              }
             />
             <div className="grid grid-cols-2 gap-3">
               <Select
-                label="Сезон"
+                label="Сезон / место"
                 value={season}
-                onChange={(e) => setSeason(e.target.value as Season)}
+                onChange={(e) => {
+                  updateFarm({ season: e.target.value as Season });
+                  setCropId("auto");
+                }}
               >
-                <option value="spring">🌱 Весна</option>
-                <option value="summer">☀️ Лето</option>
-                <option value="fall">🍂 Осень</option>
-                <option value="any">🏝️ Многосезонные</option>
+                {Object.entries(SEASON_LABELS).map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
               </Select>
               <NumberField
-                label="Площадь"
+                label="День посадки"
                 min={1}
+                max={28}
+                value={plantDay}
+                onChange={(e) =>
+                  updateFarm({ plantDay: numericInput(e.target.value, 1, 28) })
+                }
+              />
+              <NumberField
+                label="Всего грядок"
+                unit="шт."
+                min={0}
+                max={10000}
                 value={plots}
-                onChange={(e) => setPlots(Math.max(1, +e.target.value || 1))}
-                unit="клеток"
+                onChange={(e) =>
+                  updateFarm({ plots: numericInput(e.target.value, 0, 10000) })
+                }
+              />
+              <NumberField
+                label="Год"
+                min={1}
+                max={99}
+                value={year}
+                onChange={(e) =>
+                  updateFarm({ year: numericInput(e.target.value, 1, 99) })
+                }
               />
             </div>
-
-            <Select
+            {freePlots !== plots && (
+              <p className="t-caption">
+                Свободно: {plotCount(freePlots)} из {plots}
+              </p>
+            )}
+            <CropSelect
               label="Культура"
               value={cropId}
+              crops={candidates}
+              autoLabel="Максимальная прибыль"
+              optionLabel={(item) =>
+                `${item.nameRu} · ${gold(availableSeedOffer(item.id, farm)?.price ?? item.seedPrice)}`
+              }
               onChange={(e) => setCropId(e.target.value)}
-              hint="«Авто» — выбрать самую выгодную."
+            />
+            <Select
+              label="Способ продажи"
+              value={processing}
+              onChange={(e) =>
+                updateFarm({ processing: e.target.value as ProcessingType })
+              }
             >
-              <option value="auto">🤖 Авто (лучший вариант)</option>
-              {CROPS.filter((c) => c.seasons.includes(season) || c.seasons.includes("any")).map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.icon} {c.nameRu}
-                </option>
-              ))}
+              <option value="raw">Продать урожай</option>
+              <option value="preservesJar">Банки ({farm.jars})</option>
+              <option value="keg">Бочки ({farm.kegs})</option>
             </Select>
-
-            {/* Advanced — раскрывающийся блок */}
-            <details
-              className="rounded-md border-2 border-dashed border-soil-200 px-3 py-2"
-              open={advancedOpen}
-              onToggle={(e) => setAdvancedOpen((e.target as HTMLDetailsElement).open)}
-            >
-              <summary className="flex items-center gap-2 cursor-pointer select-none font-semibold text-soil-700">
-                <Sliders size={14} />
-                Продвинутые параметры
-                <ChevronDown
-                  size={14}
-                  className="ml-auto transition-transform"
-                  style={{ transform: advancedOpen ? "rotate(180deg)" : undefined }}
-                />
-              </summary>
-              <div className="grid gap-3 mt-3">
-                <div className="grid grid-cols-2 gap-3">
-                  <NumberField
-                    label="День сезона"
-                    min={1}
-                    max={28 * 4}
-                    value={plantDay}
-                    onChange={(e) => setPlantDay(Math.max(1, +e.target.value || 1))}
-                  />
-                  <NumberField
-                    label="Длина сезона"
-                    min={1}
-                    value={seasonLength}
-                    onChange={(e) => setSeasonLength(Math.max(1, +e.target.value || 28))}
-                    unit="дн."
-                  />
-                </div>
-                <Select
-                  label="Канал продажи"
-                  value={processing}
-                  onChange={(e) => setProcessing(e.target.value as ProcessingType)}
-                >
-                  <option value="raw">Обычная продажа</option>
-                  <option value="preservesJar">Банка</option>
-                  <option value="keg">Бочка</option>
-                </Select>
-                <Toggle
-                  label="Учитывать повторные урожаи"
-                  checked={considerRegrowth}
-                  onChange={setConsiderRegrowth}
-                  hint="Выкл. — только однолетние культуры."
-                />
-                <Toggle label="Земледелец (+10%)" checked={tiller} onChange={setTiller} />
-                <Toggle label="Ремесленник (+40%)" checked={artisan} onChange={setArtisan} />
+            <Toggle
+              label="Включать повторный урожай"
+              checked={considerRegrowth}
+              onChange={setConsiderRegrowth}
+            />
+            <details className="manager-details">
+              <summary>Удобрения, качество и машины</summary>
+              <div className="mt-4">
+                <FarmFactors />
               </div>
             </details>
           </div>
         </Card>
-
-        {/* ─── Result ─── */}
-        <div className="grid gap-4">
+        <div className="grid gap-4 min-w-0" aria-live="polite">
           {result && crop ? (
             <>
-              <Card variant="accent">
-                <div className="flex flex-wrap items-start gap-4">
-                  <span className="text-5xl select-none" aria-hidden="true">{crop.icon}</span>
-                  <div className="flex-1 min-w-0">
-                    <div className="t-label" style={{ color: "var(--color-leaf-600)" }}>
-                      Лучший выбор
-                    </div>
-                    <h2 className="t-h1 mt-1">{crop.nameRu}</h2>
-                    <div className="flex items-center gap-2 flex-wrap mt-2">
-                      {crop.seasons.map((s) => (
-                        <SeasonBadge key={s} season={s} />
-                      ))}
-                      <Pill tone="leaf">Семя {gold(crop.seedPrice)}</Pill>
-                      {result.limitedBy === "budget" && (
-                        <Pill tone="warning">⚠️ Упёрлось в бюджет</Pill>
-                      )}
-                      {result.limitedBy === "plots" && (
-                        <Pill tone="info">📐 Упёрлось в площадь</Pill>
-                      )}
-                    </div>
-                    <p className="t-caption mt-2">{result.reason}</p>
+              <Card
+                variant={result.profit.netProfit < 0 ? "warning" : "accent"}
+                className="budget-summary"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="text-4xl" aria-hidden="true">
+                    <GameIcon id={crop.id} size={48} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="t-h1">{crop.nameRu}</h2>
+                    <p className="t-caption mt-1">
+                      {plotCount(result.plotsUsed)} · {result.profit.harvests}{" "}
+                      сборов ·{" "}
+                      {greenhouse ? `${horizonDays} дней` : "до конца сезона"}
+                    </p>
                   </div>
-                  <div className="text-right shrink-0 ml-auto">
-                    <div className="t-label">Прибыль</div>
+                </div>
+                <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="t-caption">Прогноз прибыли</p>
                     <div
-                      className="text-4xl font-extrabold tabnum leading-none mt-1"
-                      style={{ color: "var(--color-success)" }}
+                      className={`t-h1 tabnum mt-1 ${result.profit.netProfit < 0 ? "text-berry-600" : "text-leaf-700"}`}
                     >
                       {gold(result.profit.netProfit)}
                     </div>
-                    <div className="t-caption mt-1">{goldPerDay(result.profit.profitPerDay)}</div>
                   </div>
+                  <b className="tabnum">
+                    {goldPerDay(result.profit.profitPerDay)}
+                  </b>
+                </div>
+                <p className="t-caption mt-3">
+                  <b>Семена:</b>{" "}
+                  {availableSeedOffer(crop.id, farm)?.merchant ??
+                    crop.seedSource}{" "}
+                  · {gold(result.profit.seedCostTotal / result.seedsToBuy)} /
+                  шт.
+                </p>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  <Button
+                    onClick={openCalculator}
+                    size="sm"
+                    iconRight={<ArrowUpRight size={15} />}
+                  >
+                    Расчёт посадки
+                  </Button>
+                  <Button
+                    onClick={exportPlan}
+                    tone="ghost"
+                    size="sm"
+                    iconLeft={<Download size={15} />}
+                    aria-label="Скачать план закупки в CSV"
+                  >
+                    Скачать CSV
+                  </Button>
                 </div>
               </Card>
-
-              {result.profit.warnings.length > 0 && (
+              {result.profit.warnings.some(
+                (warning) => !warning.includes("машины или срок"),
+              ) && (
                 <Alert tone="warning">
-                  <ul className="list-disc pl-4 space-y-0.5">
-                    {result.profit.warnings.map((w, i) => (
-                      <li key={i}>{w}</li>
-                    ))}
+                  <ul className="list-disc pl-4 space-y-1">
+                    {result.profit.warnings
+                      .filter((warning) => !warning.includes("машины или срок"))
+                      .map((warning) => (
+                        <li key={warning}>{warning}</li>
+                      ))}
                   </ul>
                 </Alert>
               )}
-
-              <Section title="План закупки">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  <Stat label="Купить семян" value={result.seedsToBuy} tone="good" emphasized />
-                  <Stat label="Занять клеток" value={result.plotsUsed} />
-                  <Stat label="Потратить" value={gold(result.budgetSpent)} />
-                  <Stat label="Останется" value={gold(result.budgetLeft)} />
+              <Card title="Семена и удобрения">
+                <div className="calc-ledger">
+                  <div className="ledger-row">
+                    <span>Семена для первой посадки</span>
+                    <b>
+                      {result.plotsUsed} шт. ·{" "}
+                      {gold(
+                        result.profit.seedCostTotal /
+                          result.profit.seedPurchases,
+                      )}
+                    </b>
+                  </div>
+                  {result.seedsToBuy > result.plotsUsed && (
+                    <div className="ledger-row">
+                      <span>Семена для повторных посадок</span>
+                      <b>
+                        {result.seedsToBuy - result.plotsUsed} шт. ·{" "}
+                        {gold(
+                          result.profit.seedCostTotal -
+                            result.profit.seedCostTotal /
+                              result.profit.seedPurchases,
+                        )}
+                      </b>
+                    </div>
+                  )}
+                  <div className="ledger-row">
+                    <span>Удобрения</span>
+                    <b>{gold(result.profit.fertilizerCostTotal)}</b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Резерв на весь план</span>
+                    <b className="tabnum">{gold(result.budgetSpent)}</b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Свободный остаток</span>
+                    <b className="tabnum">{gold(result.budgetLeft)}</b>
+                  </div>
                 </div>
-              </Section>
-
-              <Section title="Прогноз прибыли">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  <Stat label="Сборов" value={result.profit.harvests} />
-                  <Stat label="Дней роста" value={result.profit.totalGrowthDays || "—"} />
-                  <Stat label="Выручка" value={gold(result.profit.revenueTotal)} />
-                  <Stat label="ROI" value={pct(result.profit.roiPercent, 0)} hint={result.profit.seedCostTotal === 0 ? "семена бесплатные" : undefined} />
-                  <Stat label="Первый доход" value={dayLabel(result.profit.firstIncomeDay, seasonLength)} />
-                  <Stat label="Окупаемость" value={dayLabel(result.profit.breakEvenDay, seasonLength)} tone="info" />
+              </Card>
+              <Card title="Прогноз урожая и дохода">
+                <div className="calc-ledger">
+                  <div className="ledger-row">
+                    <span>Дни сборов</span>
+                    <b>
+                      {result.profit.harvestDays
+                        .map((day) => date(day))
+                        .join(" · ")}
+                    </b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Первый доход</span>
+                    <b>{date(result.profit.firstIncomeDay)}</b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Окупаемость</span>
+                    <b>{date(result.profit.breakEvenDay)}</b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Продуктов по расчёту</span>
+                    <b>
+                      {Number(
+                        result.profit.processedUnits.toFixed(1),
+                      ).toLocaleString("ru-RU")}{" "}
+                      шт.
+                    </b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Урожая на продажу</span>
+                    <b>
+                      {Number(
+                        result.profit.rawUnitsSold.toFixed(1),
+                      ).toLocaleString("ru-RU")}{" "}
+                      шт.
+                    </b>
+                  </div>
+                  <div className="ledger-row">
+                    <span>Выручка</span>
+                    <b>{gold(result.profit.revenueTotal)}</b>
+                  </div>
                 </div>
-              </Section>
-
+              </Card>
               {alternatives.length > 1 && (
-                <Section title="Альтернативы того же бюджета" description="Топ-5 по чистой прибыли.">
+                <Section title="Сравнить культуры">
                   <Card flush>
-                    <ol className="divide-y divide-soil-200">
-                      {alternatives.map(({ id, r }, i) => {
-                        const c = findCrop(id)!;
-                        const isBest = id === result.cropId;
-                        return (
-                          <li
-                            key={id}
-                            className="px-4 py-3 flex items-center gap-3"
-                            style={isBest ? { background: "var(--color-leaf-50)" } : undefined}
+                    <ol className="recommendation-list divide-y divide-soil-200">
+                      {alternatives.map(({ crop: item, result: option }) => (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => setCropId(item.id)}
+                            className="w-full px-4 py-3.5 flex items-center gap-3 text-left hover:bg-leaf-50 transition-colors"
+                            style={
+                              item.id === result.cropId
+                                ? { background: "var(--color-leaf-50)" }
+                                : undefined
+                            }
+                            aria-label={`Выбрать ${item.nameRu}`}
+                            aria-pressed={item.id === result.cropId}
                           >
-                            <span className="w-6 t-label">{i + 1}.</span>
-                            <span className="text-xl select-none" aria-hidden="true">{c.icon}</span>
+                            <span className="text-2xl" aria-hidden="true">
+                              <GameIcon id={item.id} size={32} />
+                            </span>
                             <div className="flex-1 min-w-0">
-                              <div className="font-semibold text-soil-700 truncate flex items-center gap-2">
-                                {c.nameRu}
-                                {isBest && <Pill tone="success">★ выбран</Pill>}
-                              </div>
-                              <div className="t-caption">
-                                {r.seedsToBuy} семян · {gold(r.budgetSpent)}
-                              </div>
+                              <p className="font-semibold text-soil-800">
+                                {item.nameRu}
+                              </p>
+                              <p className="t-caption mt-0.5">
+                                {plotCount(option.plotsUsed)} · резерв{" "}
+                                {gold(option.budgetSpent)}
+                              </p>
                             </div>
-                            <div className="text-right shrink-0">
-                              <div className="font-bold tabnum" style={{ color: "var(--color-leaf-600)" }}>
-                                {gold(r.profit.netProfit)}
-                              </div>
-                              <div className="t-caption">{goldPerDay(r.profit.profitPerDay)}</div>
-                            </div>
-                          </li>
-                        );
-                      })}
+                            <b className="text-leaf-700 tabnum">
+                              {gold(option.profit.netProfit)}
+                            </b>
+                            <ArrowUpRight size={15} />
+                          </button>
+                        </li>
+                      ))}
                     </ol>
                   </Card>
                 </Section>
               )}
+              <details className="t-caption">
+                <summary className="cursor-pointer">Условия закупки</summary>
+                <p className="mt-2">
+                  Бюджет резервирует все семена и удобрения на период. Машины
+                  ограничивают переработку. Их покупка не включена.
+                </p>
+                {result.profit.warnings
+                  .filter((warning) => warning.includes("машины или срок"))
+                  .map((warning) => (
+                    <p className="mt-2" key={warning}>
+                      {warning}
+                    </p>
+                  ))}
+              </details>
             </>
           ) : (
-            <Alert tone="warning" title="Ничего не подобралось">
-              На бюджет {gold(budget)} в сезоне «{season}» нет подходящих культур. Увеличьте
-              бюджет или попробуйте другой сезон.
-            </Alert>
+            <EmptyState
+              icon={<GameIcon id="seeds" size={48} />}
+              title={
+                freePlots === 0
+                  ? plots === 0
+                    ? "Укажите число грядок"
+                    : "Все грядки заняты"
+                  : budget === 0
+                    ? "Укажите бюджет"
+                    : "Нет доступной закупки"
+              }
+              description={
+                freePlots === 0
+                  ? "Добавьте или освободите грядки на странице фермы."
+                  : budget === 0
+                    ? "Сумма нужна для покупки семян и удобрений."
+                    : "Проверьте день, бюджет, доступ к магазинам и выбранную культуру."
+              }
+              action={
+                <div className="grid justify-items-center gap-2">
+                  <Button
+                    tone="primary-light"
+                    size="sm"
+                    aria-describedby={
+                      freePlots === 0 ? undefined : "budget-reset-result"
+                    }
+                    title={
+                      freePlots === 0
+                        ? undefined
+                        : `День 1, бюджет ${gold(Math.max(1000, budget))}, продажа урожая, автоматический выбор культуры`
+                    }
+                    onClick={() => {
+                      if (freePlots === 0) {
+                        window.location.hash = "dashboard";
+                        return;
+                      }
+                      updateFarm({
+                        plantDay: 1,
+                        budget: Math.max(1000, budget),
+                        processing: "raw",
+                      });
+                      setCropId("auto");
+                    }}
+                  >
+                    {freePlots === 0 ? "К ферме" : "Сбросить расчёт"}
+                  </Button>
+                  {freePlots !== 0 && (
+                    <p id="budget-reset-result" className="t-caption max-w-sm">
+                      День 1 · бюджет {gold(Math.max(1000, budget))} · продажа
+                      урожая · автовыбор культуры
+                    </p>
+                  )}
+                </div>
+              }
+            />
           )}
         </div>
       </div>

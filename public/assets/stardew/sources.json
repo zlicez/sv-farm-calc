@@ -1,0 +1,2020 @@
+{
+  "parsnip": {
+    "file": "parsnip.png",
+    "name": "Parsnip",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/db/Parsnip.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Parsnip.png",
+    "bytes": 735,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7ad67a81de8e9cf862cc992251e52234bfada2ec431dcba386aaf0118a20d625",
+    "source_sha256": "ac2bd96ebb1c62a15f51ccba17488c92ea8d08c200afae84b63225c470695892",
+    "source_bytes": 390,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "potato": {
+    "file": "potato.png",
+    "name": "Potato",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/c2/Potato.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Potato.png",
+    "bytes": 663,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "2fdc30546627eac6e8505b9cdd55baf26c64551f61badd5d412276827a232027",
+    "source_sha256": "5242b2398fa9cab3c2287e86b8f75effd6d254aa89a95cfa2c72b6ac586c4637",
+    "source_bytes": 320,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "cauliflower": {
+    "file": "cauliflower.png",
+    "name": "Cauliflower",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/aa/Cauliflower.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Cauliflower.png",
+    "bytes": 627,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "4a42c46139e090db67ffd29c115d550f2bc9c6fcd818c2b1966ab2bb38b7268b",
+    "source_sha256": "5f38370c363642c4f901c18f475d5396e1baad71e7b480fef14057e22560fcac",
+    "source_bytes": 274,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "kale": {
+    "file": "kale.png",
+    "name": "Kale",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/d1/Kale.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Kale.png",
+    "bytes": 692,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "6fd31a5e704c9361ab82e1333f9fedd9f206cbc8c725167dba16f7d325baeb6d",
+    "source_sha256": "fd48351b1dab0c8ac11ddb47dc4ea58f83c58074045afec2e243884f90b07911",
+    "source_bytes": 353,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "garlic": {
+    "file": "garlic.png",
+    "name": "Garlic",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/cc/Garlic.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Garlic.png",
+    "bytes": 632,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "69e3b7362b851750dd05d7ecd5b8f6497107fbcfd7dfe9bb5608f550e0ea5eb4",
+    "source_sha256": "4d0264818c4966931d59d97e3a69edf5ee7133c235ee38b8f4228692b05bf79d",
+    "source_bytes": 289,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "green_bean": {
+    "file": "green_bean.png",
+    "name": "Green Bean",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/5c/Green_Bean.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Green_Bean.png",
+    "bytes": 602,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "90834684cdb47167ba759ea7c8f14902543f1e62f65b346ac66431a048242d89",
+    "source_sha256": "ebc6ceea90dd4139f1003378e1c30afa81dd66e31687e2278d1ccdb888fb2759",
+    "source_bytes": 251,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "rhubarb": {
+    "file": "rhubarb.png",
+    "name": "Rhubarb",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/6e/Rhubarb.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Rhubarb.png",
+    "bytes": 668,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "da2549e71ba45b1380f6422385cfb94dcff84a4cd80064b08816f8f87f698809",
+    "source_sha256": "9f099388150fb6b946cc40eaa03184fe15f351d3f325809ebe38c85b8d2ac1ef",
+    "source_bytes": 323,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "strawberry": {
+    "file": "strawberry.png",
+    "name": "Strawberry",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/6d/Strawberry.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Strawberry.png",
+    "bytes": 692,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "4a6df79d6b399f2cc3fc788639e8fc9eaa97b68c1322aaad7b7c3993a0887391",
+    "source_sha256": "adb31f239b8322da6ef59047fd5d7f48b24c5b848386d0b1d300e39890e420c5",
+    "source_bytes": 341,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "tulip": {
+    "file": "tulip.png",
+    "name": "Tulip",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/cf/Tulip.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Tulip.png",
+    "bytes": 649,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "646d2e29adbdc8ac2091e411f28c2c34bff1e554f34a302b2c801c0470333fa2",
+    "source_sha256": "2f39654298cd2e441609a50cd5706250a1b189faa3d62538a00714807c683aa6",
+    "source_bytes": 308,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "blue_jazz": {
+    "file": "blue_jazz.png",
+    "name": "Blue Jazz",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/2/2f/Blue_Jazz.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Blue_Jazz.png",
+    "bytes": 564,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d4ab6e02f3ac4f149c6655da4c0e04260238ddd4b6da1f5c0028cf5df4cfb4e5",
+    "source_sha256": "6949ebd5cbadb167e8d3dc8cafd5153de22698fdd490ba59b9248481420be1b5",
+    "source_bytes": 215,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "unmilled_rice": {
+    "file": "unmilled_rice.png",
+    "name": "Unmilled Rice",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/fe/Unmilled_Rice.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Unmilled_Rice.png",
+    "bytes": 597,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "e917bc66d615c0c32304e116e136a253937f9a3d022db929f11bef1d2ed37a2d",
+    "source_sha256": "32d155e213a8a78019effbdc4aeda26354792d3ca5c37093195965b02495be98",
+    "source_bytes": 240,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "carrot": {
+    "file": "carrot.png",
+    "name": "Carrot",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/c3/Carrot.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Carrot.png",
+    "bytes": 661,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "5d29233edb622a8674c415b52b9718ef588a8d5ef9332c8c3ccad3a5c176ae0c",
+    "source_sha256": "e6ad4d29a07fb6d444d1124b9386105ea7c4271d5681204988a3fc7ba9da733a",
+    "source_bytes": 318,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "blueberry": {
+    "file": "blueberry.png",
+    "name": "Blueberry",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9e/Blueberry.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Blueberry.png",
+    "bytes": 562,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "e0cf1109d1d08bb02364dc6eb699ae7418d15121df130d65e2b5ca50448493ea",
+    "source_sha256": "a1e3160226754f88a21c07cfb8ee1b685134374930623d6f4949f385290afd55",
+    "source_bytes": 213,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "corn": {
+    "file": "corn.png",
+    "name": "Corn",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f8/Corn.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Corn.png",
+    "bytes": 650,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d0b08de440e965d35e89bf961d347fb2a992f30fdcaebd6d1c642ed0d30bf9b6",
+    "source_sha256": "7f29f9d3bd72c3516de091a445d5b8afedb990223d151dc4a9b64abe721273ea",
+    "source_bytes": 311,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "hops": {
+    "file": "hops.png",
+    "name": "Hops",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/59/Hops.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Hops.png",
+    "bytes": 656,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "491c64edcf6cf9deb17aab5e80b2502992d387394fe3d951ef620bad06f0a77f",
+    "source_sha256": "a6408e71f1cec2cf17952b936f30a3c68122ec4c8be7d3bacc5eafff50dc42ac",
+    "source_bytes": 317,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "hot_pepper": {
+    "file": "hot_pepper.png",
+    "name": "Hot Pepper",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f1/Hot_Pepper.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Hot_Pepper.png",
+    "bytes": 583,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "0a18975457903c02cd265bc99040d0daeafb95247d6cc74dbea0cbf204c7d268",
+    "source_sha256": "71f3c4e47e8df7b2517d613bb85d67840462bc1dab9ba7ab90a2a0700dde437d",
+    "source_bytes": 232,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "melon": {
+    "file": "melon.png",
+    "name": "Melon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/1/19/Melon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Melon.png",
+    "bytes": 674,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "0e11b559323f7926c236743aa2c990ad347c54a1e4e108861219212ad62b575e",
+    "source_sha256": "b90cac99636acebcbe3fc74868f6152bb6e93c1923f8c76cace053f28ace2951",
+    "source_bytes": 333,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "poppy": {
+    "file": "poppy.png",
+    "name": "Poppy",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/3/37/Poppy.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Poppy.png",
+    "bytes": 658,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7395394f1a87c24dc922d4d739040c245078d5624af31284aa2848c6c61130aa",
+    "source_sha256": "63aa1fe43b27679949d8a13bca30857a7e30394ceba23604711d791766562a15",
+    "source_bytes": 317,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "radish": {
+    "file": "radish.png",
+    "name": "Radish",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/d5/Radish.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Radish.png",
+    "bytes": 618,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "f69b8a6d8d2ea908fe224d9cb40fc56168bfde037e2187e71c02dd87abd1e930",
+    "source_sha256": "24969810a4638e47e0492583139fab9c1f15cfe27bee3ae90efb4dbcabdbb814",
+    "source_bytes": 275,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "red_cabbage": {
+    "file": "red_cabbage.png",
+    "name": "Red Cabbage",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/2/2d/Red_Cabbage.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Red_Cabbage.png",
+    "bytes": 599,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "46f2516de8b6d44fadb4cc5f29ee8d858264e03281b61cb84bde8a1277ed3d68",
+    "source_sha256": "143839d8204878a1b2876eafc0a37b53d3efbd8cc21177444e2194bd5d115394",
+    "source_bytes": 246,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "starfruit": {
+    "file": "starfruit.png",
+    "name": "Starfruit",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/db/Starfruit.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Starfruit.png",
+    "bytes": 633,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "238b3beb68a7cd37232f1be1332df9dfbe231ca54f165098adb247b811d29cd3",
+    "source_sha256": "ebf30d54305fe1e8aec960344992e679749ee8785a04886fe36224662dba30bd",
+    "source_bytes": 284,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "summer_spangle": {
+    "file": "summer_spangle.png",
+    "name": "Summer Spangle",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9f/Summer_Spangle.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Summer_Spangle.png",
+    "bytes": 657,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "75099c27e864c767727a5df6fb4a0b1027c2251878249638b243dbed26e1504b",
+    "source_sha256": "963d15b8da5082e7e25db5255caf7d2e867bd142eab18a190b8b44377554e8fc",
+    "source_bytes": 298,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "summer_squash": {
+    "file": "summer_squash.png",
+    "name": "Summer Squash",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/4/43/Summer_Squash.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Summer_Squash.png",
+    "bytes": 652,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "34a691f89c7e154001ab1bc48fb54e69bbd984ca72daec66469e24c976c0cfc1",
+    "source_sha256": "b27996d1f60850daa0270f05be6d2b2f2a88e114450504fcace6aaea7d7d0ea1",
+    "source_bytes": 295,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "tomato": {
+    "file": "tomato.png",
+    "name": "Tomato",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9d/Tomato.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Tomato.png",
+    "bytes": 657,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "6c8bcb3cc242c964bdff44b2d410d97bd2b93bbc360f2c6a5446184ddd1b1d07",
+    "source_sha256": "84e3b62e37def9d7e092892d841dcda6481097cb677339f16da16f9b750127a2",
+    "source_bytes": 314,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "wheat": {
+    "file": "wheat.png",
+    "name": "Wheat",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/e/e2/Wheat.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Wheat.png",
+    "bytes": 646,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "af290e44679102e8ef548576e68bcbc26a55d45e37f106092e9774dcca9992b0",
+    "source_sha256": "70853b10d8f7a6a685346e8cb213ea97851cdcae29eebe3a0ecee4a817dae7f1",
+    "source_bytes": 305,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "sunflower": {
+    "file": "sunflower.png",
+    "name": "Sunflower",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/81/Sunflower.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Sunflower.png",
+    "bytes": 658,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "bdec3488488f6d43631129ebf5330919e08a2ec5561020942c7f62827f7c0912",
+    "source_sha256": "ef5c7e075095508b18f282c02b8ac2b74271c55eb47623cba25dd884d9e1315a",
+    "source_bytes": 309,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "amaranth": {
+    "file": "amaranth.png",
+    "name": "Amaranth",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f6/Amaranth.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Amaranth.png",
+    "bytes": 633,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "721645d05177779ad9c9916e8d8a93271cdc9fca3e9ed1679288c7e7e1a52e90",
+    "source_sha256": "d10dfbcdf981b4eb6c27d3c8af613ede2b8fbdf7a307e56c176ac5ec6d6775f0",
+    "source_bytes": 286,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "artichoke": {
+    "file": "artichoke.png",
+    "name": "Artichoke",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/dd/Artichoke.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Artichoke.png",
+    "bytes": 600,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "f035c7ef70c87c95224b3d29f64fa0650134cfc0b5d9b387ad6193f9db0b8ac6",
+    "source_sha256": "90b78c73ef0766c40897aeba4c8a49f24eadb036044542368b1a6e20be43762b",
+    "source_bytes": 251,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "beet": {
+    "file": "beet.png",
+    "name": "Beet",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a4/Beet.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Beet.png",
+    "bytes": 658,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "733fae42d1e49809cbad1b7da9ca1fe3bee36fcfe041a65ee2808f22c4d61211",
+    "source_sha256": "09fa0a46202971953bbb9aef46236e9adf699db50360784228b8f6e068190acd",
+    "source_bytes": 319,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "bok_choy": {
+    "file": "bok_choy.png",
+    "name": "Bok Choy",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/4/40/Bok_Choy.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Bok_Choy.png",
+    "bytes": 654,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "67356aee1f4b04718e01cebc6ba68ce5fee2da8ea39f80b6108960f94bfd9f03",
+    "source_sha256": "be4171338a4a66b883781681f210efab05f5381b2e77c066cf5185d52872a6e5",
+    "source_bytes": 307,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "broccoli": {
+    "file": "broccoli.png",
+    "name": "Broccoli",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f1/Broccoli.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Broccoli.png",
+    "bytes": 690,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "97ab0d854e4fe66731990d06b1956925cb04b8f3ac95c46256a84d570b02481e",
+    "source_sha256": "ba8a38fbdb9eade043afd659ec3f372301aa0e541a9399da9d0cb939e5b51757",
+    "source_bytes": 343,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "cranberries": {
+    "file": "cranberries.png",
+    "name": "Cranberries",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/6e/Cranberries.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Cranberries.png",
+    "bytes": 618,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d3bfe8b9d9ede2f1acd2e224322c735ad6f20f54e201a7637db36603a7d09cc1",
+    "source_sha256": "32cd63453139cec4279fc51ec36bfe8b74114531b0668d9445d2ed8ad753296f",
+    "source_bytes": 265,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "eggplant": {
+    "file": "eggplant.png",
+    "name": "Eggplant",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/8f/Eggplant.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Eggplant.png",
+    "bytes": 607,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "28610ea19f413832de8b5b66d122bfbf8d6adfa61301925d141f2a9214998130",
+    "source_sha256": "6be3b3081726307bed72952a8f1c7e5f5ae50f7f85e14063ebf22c0ea4d2f615",
+    "source_bytes": 260,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "fairy_rose": {
+    "file": "fairy_rose.png",
+    "name": "Fairy Rose",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/5c/Fairy_Rose.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Fairy_Rose.png",
+    "bytes": 662,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "83d2fc6b6a86ccb9ef5a6996f8f313e5263a771f0338af4b89c4d218df3121e8",
+    "source_sha256": "fed41acf7cdfd926692b555235bcd03af152627979d603d0a5907447f2603279",
+    "source_bytes": 311,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "grape": {
+    "file": "grape.png",
+    "name": "Grape",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/c2/Grape.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Grape.png",
+    "bytes": 764,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d20969511715fc522a871b43f4c39bc96ba7c7e873936c098b15681641455d1e",
+    "source_sha256": "a232f4d35eb82251972973a3fd11288070fb07c378beb8feb973058b1e073903",
+    "source_bytes": 423,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "pumpkin": {
+    "file": "pumpkin.png",
+    "name": "Pumpkin",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/64/Pumpkin.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Pumpkin.png",
+    "bytes": 649,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "62d08fdce70632ebb4d38e8658624c5a96e9891a53916d33dbd4a06dad483ef2",
+    "source_sha256": "872ecf6599d30bae81a4b98f3726598306561a3387912333842b6e6c7318a8b3",
+    "source_bytes": 304,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "sweet_gem_berry": {
+    "file": "sweet_gem_berry.png",
+    "name": "Sweet Gem Berry",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/88/Sweet_Gem_Berry.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Sweet_Gem_Berry.png",
+    "bytes": 674,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "54d2bad08d923610094c0673bbc125203ce2f4e275223b0ff62f0f609a5d5a51",
+    "source_sha256": "70b6b77e1c19c091ee4cbfab668d527cd968ebaa1ed9a17bff0c47daa6c0505d",
+    "source_bytes": 313,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "yam": {
+    "file": "yam.png",
+    "name": "Yam",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/52/Yam.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Yam.png",
+    "bytes": 578,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "30cd77f44454230f6a7f523f30e58e69e2cd3abbbf4eb1559b00e2274b575df3",
+    "source_sha256": "18dd281ee33af3e8357463c6660d568d3dcd0dea5f8e05712ad5fa133e92b343",
+    "source_bytes": 241,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "powdermelon": {
+    "file": "powdermelon.png",
+    "name": "Powdermelon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/aa/Powdermelon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Powdermelon.png",
+    "bytes": 717,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "bfaecdf137da42e9cca29098351248be78b1cbf0eebcae1bdd5a488d682bf411",
+    "source_sha256": "efec1b6cc9530690d072754d2e46afa6b1ff086463657408a571d99acafe9ed4",
+    "source_bytes": 364,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "ancient_fruit": {
+    "file": "ancient_fruit.png",
+    "name": "Ancient Fruit",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/0/01/Ancient_Fruit.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Ancient_Fruit.png",
+    "bytes": 695,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "3b7d5a3d1decde219a1349a165bc0ed743a72aacf8e28948d909d1f0a4bb02a3",
+    "source_sha256": "091321dff104c81c534394c334dfb3519c1e5bea73fd6623342da18a8e21ce24",
+    "source_bytes": 338,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "ancient_fruit_gh": {
+    "file": "ancient_fruit_gh.png",
+    "name": "Ancient Fruit",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/0/01/Ancient_Fruit.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Ancient_Fruit.png",
+    "bytes": 695,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "3b7d5a3d1decde219a1349a165bc0ed743a72aacf8e28948d909d1f0a4bb02a3",
+    "source_sha256": "091321dff104c81c534394c334dfb3519c1e5bea73fd6623342da18a8e21ce24",
+    "source_bytes": 338,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "coffee_bean": {
+    "file": "coffee_bean.png",
+    "name": "Coffee Bean",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/3/33/Coffee_Bean.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Coffee_Bean.png",
+    "bytes": 625,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c3ff6ec79b4718f185b04ba833b1da49f7b35a08fecbd5ac74c8310578e3d475",
+    "source_sha256": "e9dc5d43f439b234289dcd0d91751efadec11b7b718506f323ce1f0e8156041d",
+    "source_bytes": 272,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "keg": {
+    "file": "keg.png",
+    "name": "Keg",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/7/7c/Keg.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Keg.png",
+    "bytes": 869,
+    "dimensions": [
+      48,
+      96
+    ],
+    "sha256": "7119e91d057dfe02fa127c942cd5f461de78a9c7170489d21378f10f63feedf9",
+    "source_sha256": "ee2759684ffc742dc62c0dfaedba1aca28a1fc01aa230e5237fe33ecc87048f3",
+    "source_bytes": 532,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "preservesJar": {
+    "file": "preservesJar.png",
+    "name": "Preserves Jar",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/1/1e/Preserves_Jar.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Preserves_Jar.png",
+    "bytes": 884,
+    "dimensions": [
+      48,
+      96
+    ],
+    "sha256": "d0cd07c1fc09ad16e59c27589d77dc8bb54b2bab9a0a5b0ff9bab794502ee82f",
+    "source_sha256": "69eacc04f32017b91def7a7ead76e0c01b599af88579c0de42551d337e213e15",
+    "source_bytes": 527,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "gold": {
+    "file": "gold.png",
+    "name": "Gold",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/1/10/Gold.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Gold.png",
+    "bytes": 573,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "859047c46817d6a5a87f5ab605c769c40dea3933483b31c62fd3710d83360b2f",
+    "source_sha256": "914d44f75abbbee42cab2c1c2bf764e078e05d111877efc8d0344725902a171f",
+    "source_bytes": 234,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "calendar": {
+    "file": "calendar.png",
+    "name": "Calendar",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/1/15/Calendar.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Calendar.png",
+    "bytes": 662,
+    "dimensions": [
+      39,
+      54
+    ],
+    "sha256": "3475a7865a7925bb4364d647ea609b656244797b6391d0c4389d1773f185043d",
+    "source_sha256": "d3df5bb5e8893deab300238cc90e4cdf74652d0eac1d012bb6b01670a975705b",
+    "source_bytes": 315,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "chest": {
+    "file": "chest.png",
+    "name": "Chest",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/b/b3/Chest.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Chest.png",
+    "bytes": 1200,
+    "dimensions": [
+      48,
+      96
+    ],
+    "sha256": "9fd622871bcadc9d48f5f001afad96d007e6ab2e49bdebb364ce4a81dfb40b52",
+    "source_sha256": "71b5a6726de498c79bf67d0e5352939c7ce90261838e60c584fafe91fc727416",
+    "source_bytes": 859,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "stardrop": {
+    "file": "stardrop.png",
+    "name": "Stardrop",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a5/Stardrop.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Stardrop.png",
+    "bytes": 2754,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "9453e62fd9204b98d60efdc774fee3ecfc01e6d31034be4b7797bc87883847fa",
+    "source_sha256": "4a65aee52572f378f035e0a92cb70b5399b04d685054f8bf80e1ad39091b2bae",
+    "source_bytes": 2407,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "farming": {
+    "file": "farming.png",
+    "name": "Farming Skill Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/82/Farming_Skill_Icon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Farming_Skill_Icon.png",
+    "bytes": 720,
+    "dimensions": [
+      64,
+      64
+    ],
+    "sha256": "bd409547283849cc89119b28763cc3e103652fc9af2a5a9bf8a8e6c0d98fa19f",
+    "source_sha256": "2fe849dacc2dec5ef4240f5aab316480cfc69011422069b0195df95210a3b8b5",
+    "source_bytes": 353,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "shipping": {
+    "file": "shipping.png",
+    "name": "ShippingBox",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/52/ShippingBox.png",
+    "bytes": 887,
+    "dimensions": [
+      120,
+      112
+    ],
+    "sha256": "dc212ed4b2a44f25308a86a953a95a824420a854d1fda16a6e654bc58275730b",
+    "source_sha256": "4b6f84ae469e5be1b97866c4096f4d1b5ad04ed5c63c269222e6b623166e9afc",
+    "source_bytes": 534,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "spring": {
+    "file": "spring.png",
+    "name": "Spring",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9c/Spring.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Spring.png",
+    "bytes": 570,
+    "dimensions": [
+      48,
+      32
+    ],
+    "sha256": "b1739ca3ec9f280dad507d7c3e8a32cb99b73989e163418d0e202cd56d7e0d09",
+    "source_sha256": "483c9a6f34ce59706b70aeb0c3f6441dc96db1ce6aef287964fccdf1d594343d",
+    "source_bytes": 227,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "summer": {
+    "file": "summer.png",
+    "name": "Summer",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/85/Summer.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Summer.png",
+    "bytes": 573,
+    "dimensions": [
+      48,
+      32
+    ],
+    "sha256": "ac11d0a97626151f9cc73d621f8dc20b06bb6dbe8be17122448337300aa4c7ba",
+    "source_sha256": "cfb10a17303e23c5be1e7cd8293d80b624f624ee1363e1cfbe8a854508374d00",
+    "source_bytes": 230,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "fall": {
+    "file": "fall.png",
+    "name": "Fall",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/5d/Fall.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Fall.png",
+    "bytes": 542,
+    "dimensions": [
+      48,
+      32
+    ],
+    "sha256": "0193b05d078f04a92a4efff292f8b00ba5216828274bdc5128b45df73c260844",
+    "source_sha256": "2969094aaa9187f668e07f76c3e33470c1bdf8de2ce7ce1ffd6440003182aa85",
+    "source_bytes": 203,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "winter": {
+    "file": "winter.png",
+    "name": "Winter",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a7/Winter.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Winter.png",
+    "bytes": 556,
+    "dimensions": [
+      48,
+      32
+    ],
+    "sha256": "7cdcc4f17e7d23705fb516ffc1ad989fc6afc1a8ca6a7235e8c01a2483b19051",
+    "source_sha256": "40f5c6a6bbd88ebadc17a44d2ab27565af171e86f806b3f7b9325cd5ee12d8f0",
+    "source_bytes": 213,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "book": {
+    "file": "book.png",
+    "name": "Book Of Stars",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/e/ef/Book_Of_Stars.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Book_Of_Stars.png",
+    "bytes": 697,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "8c1ffe1b2f269f4a83ef9ecc03a3d34b923262d4a6ac2d8a294a7e6207c713d2",
+    "source_sha256": "1435fdec49581639260545fa9dab8b5f5dc7a29c43170c6ef66c05e66e58bc2d",
+    "source_bytes": 340,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "journal": {
+    "file": "journal.png",
+    "name": "Original quest journal button",
+    "url": "https://github.com/Huu-Yuu/StardewValley-Assets/blob/main/%E6%98%9F%E9%9C%B2%E8%B0%B7%E7%89%A9%E8%AF%AD%E7%B4%A0%E6%9D%90.rar",
+    "archivePath": "Stardew valley/LooseSprites/Cursors..png",
+    "crop": [
+      383,
+      493,
+      11,
+      14
+    ],
+    "coordinatesSource": "https://github.com/WeDias/StardewValley/blob/main/Menus/DayTimeMoneyBox.cs",
+    "bytes": 752,
+    "dimensions": [
+      11,
+      14
+    ],
+    "sha256": "0d06c35e02f93717e5dd10f77d90930dd2e8b73069d6a2d0f05cbae0e104e8b8",
+    "source_sha256": "a79fc45e250e430a965e5e0766846e846f2d59ea3ba4c76a70921ab9f066b30f",
+    "source_bytes": 258,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "seeds": {
+    "file": "seeds.png",
+    "name": "Mixed Seeds",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/2/2e/Mixed_Seeds.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Mixed_Seeds.png",
+    "bytes": 797,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "4afe9dcf95104af5b01d3a7f00f3457722cb15030958a2a366ddfb1666f9d84f",
+    "source_sha256": "21bcc2b60ad4206a645984b419210dd5acedb6e738f8081893b1c62b1ae60cca",
+    "source_bytes": 444,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "farmhouse": {
+    "file": "farmhouse.png",
+    "name": "House (tier 1)",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/3/30/House_%28tier_1%29.png",
+    "bytes": 6978,
+    "dimensions": [
+      432,
+      432
+    ],
+    "sha256": "d699ffcd7a92cce4535350fdff07c776c7c6637b22df7215a6a7dc322d9177c4",
+    "source_sha256": "8bff180943bd50f528fa8083b8705520131f1e2e0d4de9fa6f650478d5d425ee",
+    "source_bytes": 6615,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "basicFertilizer": {
+    "file": "basicFertilizer.png",
+    "name": "Basic Fertilizer",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9b/Basic_Fertilizer.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Basic_Fertilizer.png",
+    "bytes": 622,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "0255ace3e8010e9fcc102cb7cb5652e8b43d701cefc9cc7f6adc5dc0cd188014",
+    "source_sha256": "2a7374e3188cf23b1e16f0a4fd2125e9a8dae98c339813434350eb54228b866b",
+    "source_bytes": 259,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "qualityFertilizer": {
+    "file": "qualityFertilizer.png",
+    "name": "Quality Fertilizer",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a0/Quality_Fertilizer.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Quality_Fertilizer.png",
+    "bytes": 699,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "6e554cbb4b9311b13cf5692edec1267428fcdd89b4769270b5682fdeccf8eb89",
+    "source_sha256": "70f6f97008b47b09dab3e3895c837b792c0700c2bbf3dec683e3721082b1eaa1",
+    "source_bytes": 332,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "deluxeFertilizer": {
+    "file": "deluxeFertilizer.png",
+    "name": "Deluxe Fertilizer",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/1/1c/Deluxe_Fertilizer.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Deluxe_Fertilizer.png",
+    "bytes": 641,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "a52e1d2c22c16f7d313d069cd5082d52a169eda82f7a3d7974c7576a83782002",
+    "source_sha256": "3fa495e777d4bef6b3f3ee4bf15dfea6d79704fbf1591b7dad05bc8e94297096",
+    "source_bytes": 276,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "speedGro": {
+    "file": "speedGro.png",
+    "name": "Speed-Gro",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/94/Speed-Gro.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Speed-Gro.png",
+    "bytes": 644,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "fa7ebd64b4af708463908643fcf4569c087bb9712bf539cc6e81374fb73ef0a3",
+    "source_sha256": "659d504a35b35dcdb2ca9ce7a45478515a5de026ec3050aa956d945fc2e6c48e",
+    "source_bytes": 295,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "deluxeSpeedGro": {
+    "file": "deluxeSpeedGro.png",
+    "name": "Deluxe Speed-Gro",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/6d/Deluxe_Speed-Gro.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Deluxe_Speed-Gro.png",
+    "bytes": 652,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "8292ec04e15c378dc6c605d0f383d833a6772109b0c5c880b69817102cc207b2",
+    "source_sha256": "18ba9cdb1a5c235206b352c1d54103c0d72d7b1604b885bddbf81ec090d6e6b4",
+    "source_bytes": 289,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "hyperSpeedGro": {
+    "file": "hyperSpeedGro.png",
+    "name": "Hyper Speed-Gro",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/53/Hyper_Speed-Gro.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Hyper_Speed-Gro.png",
+    "bytes": 641,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "1f9e0eee639caf88d9af3ad19209052fee1decd764717acf3c1a7001902c23a6",
+    "source_sha256": "176ed1f7a4ffa378e7a62a95f7610787d94a29a128e0372444c8ca8fa39297cf",
+    "source_bytes": 280,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "silverQuality": {
+    "file": "silverQuality.png",
+    "name": "Silver Quality Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/8a/Silver_Quality_Icon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Silver_Quality_Icon.png",
+    "bytes": 593,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "bb21b7cf40f8e9d6a538f30c0fb2edb05088dea147c2ff0193cb5a880baa04c1",
+    "source_sha256": "52dba3cb7116b8b1f21aaf0a81065d08065df56ff99e6f5a312a9c8590d33908",
+    "source_bytes": 224,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "goldQuality": {
+    "file": "goldQuality.png",
+    "name": "Gold Quality Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/4/47/Gold_Quality_Icon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Gold_Quality_Icon.png",
+    "bytes": 589,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "ea09fc36d71e83bd99cbbb7a52bef4c4fbbe10e1a9e9d6d6e249c869c71f106a",
+    "source_sha256": "097399ff4992b0d0111793f05fd9130c81027fa01314529e3b8de3b5fb239831",
+    "source_bytes": 224,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "iridiumQuality": {
+    "file": "iridiumQuality.png",
+    "name": "Iridium Quality Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/e/e4/Iridium_Quality_Icon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Iridium_Quality_Icon.png",
+    "bytes": 535,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "6827f896905cb760742774faa9b736251876bf18ab72b6715de64917ea49da2a",
+    "source_sha256": "647ea2af1394024bd2f5dae98bd083dcd465166fdb4b0ed9055c20cfed19616f",
+    "source_bytes": 164,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "tiller": {
+    "file": "tiller.png",
+    "name": "Tiller",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/b/b2/Tiller.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Tiller.png",
+    "bytes": 636,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c3231e34bf0c9bd15005c4b28bb9ca27113c4c03d4b5a81be1e15989a0950a17",
+    "source_sha256": "fc1600bd06f0f5f527c84b57056a864a6aa9814da963843dc0f3aed256d1f98f",
+    "source_bytes": 293,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "artisan": {
+    "file": "artisan.png",
+    "name": "Artisan",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/4/46/Artisan.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Artisan.png",
+    "bytes": 681,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "2801260e5b3142beaf03998e9e0d17b49b31b0e42b685eacbb66b59e80c2b627",
+    "source_sha256": "111b124dab4cc0db1eb5693a493242ffa64a36f47bf9e7adbf96cfcf93051e25",
+    "source_bytes": 336,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "agriculturist": {
+    "file": "agriculturist.png",
+    "name": "Agriculturist",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/7/78/Agriculturist.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Agriculturist.png",
+    "bytes": 647,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "3a18094ddc4ff9890bf1544f41472d598b913fc46e82c579efeb6d62be2e668d",
+    "source_sha256": "315a70f17901f62738649a3c16d8a6b6c46c77c12272fe0818a1cc8e829e4926",
+    "source_bytes": 290,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "qualitySprinkler": {
+    "file": "qualitySprinkler.png",
+    "name": "Quality Sprinkler",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/af/Quality_Sprinkler.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Quality_Sprinkler.png",
+    "bytes": 689,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "f538259784fb16e197bb1422b44989c802a02f22b2199714fef5a5ee02a5384a",
+    "source_sha256": "6c5d9192b357d8a11c442e5ddec9d5345f33f32e793687cbe44417da961ce10a",
+    "source_bytes": 324,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "iridiumSprinkler": {
+    "file": "iridiumSprinkler.png",
+    "name": "Iridium Sprinkler",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/90/Iridium_Sprinkler.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Iridium_Sprinkler.png",
+    "bytes": 714,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "26df2579020a250e7fab75767ac5b7815146e19daa1efb0fbf5896f7a4e461f3",
+    "source_sha256": "21d815d9ca47a84e50a83db36b9f4fdd6182c9c9db21e0f4ee530b7874d28b78",
+    "source_bytes": 349,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "wateringCan": {
+    "file": "wateringCan.png",
+    "name": "Watering Can",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/51/Watering_Can.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Watering_Can.png",
+    "bytes": 649,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "eac9d5854a00a9f838ea772f5cbe73ccf7c2cb86ed7249187756a8ddf3ce084c",
+    "source_sha256": "8103f47b5f8c530e6d56b1aff555e7ad36f8fb60dddc1ab63cfcbe60c024ea2e",
+    "source_bytes": 294,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "hoe": {
+    "file": "hoe.png",
+    "name": "Hoe",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/8/87/Hoe.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Hoe.png",
+    "bytes": 620,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "1e4d23c0233eb60f28ff8f4114ce5a8d7cee84728e14289d70835cb651cf046a",
+    "source_sha256": "154a11ee882ad5e0bfa30b0421f5081397272467deb8011e91109ccc32ba1de3",
+    "source_bytes": 283,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "pickaxe": {
+    "file": "pickaxe.png",
+    "name": "Pickaxe",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/b/b7/Pickaxe.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Pickaxe.png",
+    "bytes": 633,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "eea67d160999604d18bcf664a30273109f2aab99383f5f49929fb47124cc41b4",
+    "source_sha256": "c1958e86dc52ce963bc17aec59cc42f4e797608d2ee7cd66e21a3243ae1a5788",
+    "source_bytes": 288,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "sun": {
+    "file": "sun.png",
+    "name": "Sunny",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/9a/Sunny.png",
+    "bytes": 521,
+    "dimensions": [
+      16,
+      16
+    ],
+    "sha256": "afbd2d4d356c5b3deef158379c6826e4bfe3ec207dbdd8360df6cf1b22fcd859",
+    "source_sha256": "dfe6abb583bd900a886188fd12a5a25e03fdd5e153cbff37347f2b7300506e48",
+    "source_bytes": 180,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "wood": {
+    "file": "wood.png",
+    "name": "Wood",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/df/Wood.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Wood.png",
+    "bytes": 605,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7c1f0da4942835ace19c6623c7295a217e99398429b6e5d88323c6ad1160b4e6",
+    "source_sha256": "ed6d29f73ed22b821e2fd2272ec7219b97a488e116f8f806e9d44157c7f380e0",
+    "source_bytes": 266,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "fiber": {
+    "file": "fiber.png",
+    "name": "Fiber",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/4/45/Fiber.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Fiber.png",
+    "bytes": 656,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "a472b6015ba8c012a1572f46bf4c2804b0b2cfb17b5e0ef849cb337cae6b583d",
+    "source_sha256": "fdf1a15249fb21a0ce56592ab8efd2b0f318fac39e53a5cbf9a3b16982b78b57",
+    "source_bytes": 315,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "stone": {
+    "file": "stone.png",
+    "name": "Stone",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/d4/Stone.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Stone.png",
+    "bytes": 558,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "fe323396103ac8c75c3a5f80e4c2dc327b0f44b5b63edf33548c2f7bb09cedc2",
+    "source_sha256": "374558e696b7a18c290ce07c16cde76a17a5269538f6341cc02181291dd9916b",
+    "source_bytes": 217,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "wheatSeeds": {
+    "file": "wheatSeeds.png",
+    "name": "Wheat Seeds",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/2/2b/Wheat_Seeds.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Wheat_Seeds.png",
+    "bytes": 653,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "8b562af8c089729691406c2114fb56e064a33deef94690885b95e4d6e4aabe88",
+    "source_sha256": "e5d26ce45026ac17538b954e7b8024089d1353ae5a6fb255318617e7176a45bd",
+    "source_bytes": 300,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "parsnipSeeds": {
+    "file": "parsnipSeeds.png",
+    "name": "Parsnip Seeds",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/d/d3/Parsnip_Seeds.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Parsnip_Seeds.png",
+    "bytes": 763,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7d297c271e396f1a5e77fe2f6e6fd149f9030f8a70f789a95c907d16e59aab65",
+    "source_sha256": "67a241993a3b982ec90308b9cd9472da5486087b02db700e80cb6eca8b89b0ab",
+    "source_bytes": 406,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "strawberrySeeds": {
+    "file": "strawberrySeeds.png",
+    "name": "Strawberry Seeds",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f2/Strawberry_Seeds.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Strawberry_Seeds.png",
+    "bytes": 646,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "59dc22a62cfa3ed115be7926dadd04a7b3c36bc835e834789abed5e0f53034eb",
+    "source_sha256": "ac2152078c4e58689ac97e50c2b75d44b408b980c89bf5c1f935fd515314ae23",
+    "source_bytes": 283,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "ancientSeeds": {
+    "file": "ancientSeeds.png",
+    "name": "Ancient Seeds",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/e/ec/Ancient_Seeds.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Ancient_Seeds.png",
+    "bytes": 651,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "0f7708991951b5a3f87c52c220ca7cac83d20ad04f954e5bcd03d4a2f683a392",
+    "source_sha256": "4f70078989ae3db72106218b78ef5dd6105cd4b62a65cad0fba9623c98c151a1",
+    "source_bytes": 294,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "harvest": {
+    "file": "harvest.png",
+    "name": "Green Bean",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/5c/Green_Bean.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Green_Bean.png",
+    "bytes": 602,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "90834684cdb47167ba759ea7c8f14902543f1e62f65b346ac66431a048242d89",
+    "source_sha256": "ebc6ceea90dd4139f1003378e1c30afa81dd66e31687e2278d1ccdb888fb2759",
+    "source_bytes": 251,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "wine": {
+    "file": "wine.png",
+    "name": "Wine",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/6/69/Wine.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Wine.png",
+    "bytes": 680,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c881fac19ff54728e9a54267b6982b950d862af2779e2450e7223cb96ca5b9d6",
+    "source_sha256": "334fe1f0d13c9d59bca79b5da2f35c055767b5a928730182cbed9e3556856abf",
+    "source_bytes": 341,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "juice": {
+    "file": "juice.png",
+    "name": "Juice",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f1/Juice.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Juice.png",
+    "bytes": 700,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "01ea1d0a2704558071df6e1d0fcd9a6cf6464ee88ff81d59d37b77b07c5d7238",
+    "source_sha256": "019bf4820928aa028db365dd8073fb7562aa0cb0cca9db38a895625fcd28ec4d",
+    "source_bytes": 359,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "jelly": {
+    "file": "jelly.png",
+    "name": "Jelly",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/0/05/Jelly.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Jelly.png",
+    "bytes": 634,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "221e4de239209525862d5124f4c9af61fb99b9e465b7efd62cae6fbc89285237",
+    "source_sha256": "3fde1b1bbee5bae180bf6e689df56b097724893abbb7945ee5ff1e6799ca4559",
+    "source_bytes": 293,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "pickles": {
+    "file": "pickles.png",
+    "name": "Pickles",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/c/c7/Pickles.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Pickles.png",
+    "bytes": 868,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c45e309faa57272505090ae068f82fa74b8632eb4ceeb0c2cc446a9f2f8c0724",
+    "source_sha256": "845b62093fafad1584d29fef043ad53771346d328a80a18d4844f7416c6c57a4",
+    "source_bytes": 523,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "beer": {
+    "file": "beer.png",
+    "name": "Beer",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/b/b3/Beer.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Beer.png",
+    "bytes": 655,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "0b873931067047d61c5e785ced9a3c6b6b33dba151fcd7af0d55e49f91dda221",
+    "source_sha256": "754d116b25f0a0e69e12d5d5a600b3519f8a656deef53ed67101c85feb72c68e",
+    "source_bytes": 316,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "paleAle": {
+    "file": "paleAle.png",
+    "name": "Pale Ale",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/7/78/Pale_Ale.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Pale_Ale.png",
+    "bytes": 631,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "a7b393a2df7d70ee29f0d46de479fa1b2bdf11738e9e6cf633939cee916e2851",
+    "source_sha256": "1332f9f211d802631c5a08396cf7c7c6d1b13727b81110a6ec4a93459f7c008d",
+    "source_bytes": 284,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "coffee": {
+    "file": "coffee.png",
+    "name": "Coffee",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/e/e9/Coffee.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Coffee.png",
+    "bytes": 615,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "f47ef208da4c7cc7e21d0b6214c54a123d06740b6d5ec2b03fd08600ede11ec5",
+    "source_sha256": "80a88c4c63ece9d93833b13c6dd2a6fdf78ec542f398660f8987515c694702b6",
+    "source_bytes": 272,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "energy": {
+    "file": "energy.png",
+    "name": "Energy",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a9/Energy.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Energy.png",
+    "bytes": 526,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "8536263841ccce0f178a5ce9fab255c7f013682c34ea19f419407123deeb3d62",
+    "source_sha256": "0eefd114f09aa94d386e551677cbab3300d91170a885d66d275469f2d4774003",
+    "source_bytes": 183,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "heart": {
+    "file": "heart.png",
+    "name": "HeartIconLarge",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/0/04/HeartIconLarge.png",
+    "wiki": "https://wiki.stardewvalley.net/File:HeartIconLarge.png",
+    "bytes": 559,
+    "dimensions": [
+      36,
+      36
+    ],
+    "sha256": "2157510da0abee42e7e24eee6b055d4c73d6a0dc81dc4bb8ee784cdfdf781641",
+    "source_sha256": "cca7619988a275f8c68f9a02c40c76fe85857ec85e290852df6d7bc460f1b600",
+    "source_bytes": 200,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "time": {
+    "file": "time.png",
+    "name": "Time Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/7/70/Time_Icon.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Time_Icon.png",
+    "bytes": 2069,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "25361538ffdd7446882bc1f60fd38544fd93ca0d4dd72a19018893051696e246",
+    "source_sha256": "90fbef3123a24f893efe66ca61dd31384ccbf76312f71ca6c2f70f5b34a50780",
+    "source_bytes": 1720,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "greenhouse": {
+    "file": "greenhouse.png",
+    "name": "Greenhouse",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/9/93/Greenhouse.png",
+    "wiki": "https://wiki.stardewvalley.net/File:Greenhouse.png",
+    "bytes": 5626,
+    "dimensions": [
+      224,
+      320
+    ],
+    "sha256": "ad133616cac16715e7ab7b9564164ad8a94488beec432be84ba56f05ad2196b2",
+    "source_sha256": "6b0421f7eab6d5b34b2ec8fd1408f6995857a08f659f1c26815286cb23e2b52f",
+    "source_bytes": 5275,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "menuBorder": {
+    "file": "menuBorder.png",
+    "name": "Official menu border",
+    "url": "https://stardewvalley.net/wp-content/uploads/2017/12/menu_border_noshadowtopleft.png",
+    "bytes": 758,
+    "dimensions": [
+      45,
+      45
+    ],
+    "sha256": "c485425e1badb83b2689b14b108b24187607dffd2c9a629ab2c6622d601cdda3",
+    "source_sha256": "ddef4709e3cc909004a562c489db00902e21a4f9682e5992811f14aa78ab45ed",
+    "source_bytes": 380,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "logo": {
+    "file": "logo.png",
+    "name": "Official logo",
+    "url": "https://stardewvalley.net/wp-content/uploads/2017/12/main_logo.png",
+    "bytes": 11196,
+    "dimensions": [
+      684,
+      312
+    ],
+    "sha256": "d20ab845996bcc251576fc38ca31dd76ea84d7c6f4cd337a9509248fa03ea9ad",
+    "source_sha256": "fad43f95092d5d0c9d908cfee94d532aaa5b138f3d3141d49c2efdec7503df51",
+    "source_bytes": 10843,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "inventory": {
+    "file": "inventory.png",
+    "name": "Inventory Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/a/a9/Inventory_Icon.png",
+    "bytes": 581,
+    "dimensions": [
+      36,
+      36
+    ],
+    "sha256": "d8816ed3ad9a5431b62f346c77f0710d87fb39a04f607701b9a70a9d72fdfbab",
+    "source_sha256": "70632b2f2925c587e74f280435d7f447c8418e6a1a6ed66ddc61633baef5d4c7",
+    "source_bytes": 222,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "weather": {
+    "file": "weather.png",
+    "name": "Weather Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/f/f1/Weather_Icon.png",
+    "bytes": 630,
+    "dimensions": [
+      36,
+      36
+    ],
+    "sha256": "63e72ceb51a17ca128193ed89a94a4ad31596ad34bd7c73e4d6d1a0c4104f557",
+    "source_sha256": "0e8581eae8933d2a7bae7cc0c7e619d9d5582adc6b007fa30619c0c03e587ea7",
+    "source_bytes": 275,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "allSeasons": {
+    "file": "allSeasons.png",
+    "name": "All Seasons Icon",
+    "url": "https://wiki.stardewvalley.net/mediawiki/images/5/55/All_Seasons_Icon.png",
+    "bytes": 777,
+    "dimensions": [
+      36,
+      36
+    ],
+    "sha256": "c365ec4602073dbf540e0ad85a01cb59ca0755dcf191471be38298ebd35158fa",
+    "source_sha256": "eb7dbfe5d54e726ee99fe843ff4cdc38c56c95226f302a6bb979d32c8c188225",
+    "source_bytes": 414,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  },
+  "panorama": {
+    "file": "panorama.png",
+    "name": "Original game panorama",
+    "url": "https://github.com/Huu-Yuu/StardewValley-Assets/blob/main/%E6%98%9F%E9%9C%B2%E8%B0%B7%E7%89%A9%E8%AF%AD%E7%B4%A0%E6%9D%90.rar",
+    "bytes": 138404,
+    "dimensions": [
+      640,
+      400
+    ],
+    "sha256": "510bfad0e7751501c8e3dbdabd03f5c0f8e1159ac06718a9514293e9ea6ebcb4",
+    "source_sha256": "4fa78a6b5449158f3d60bac7453da2257c23e18122f890be40ff9a6df1044a1c",
+    "source_bytes": 137983,
+    "provenance": {
+      "format": "PNG tEXt",
+      "field": "impeccable:prompt",
+      "kind": "sourced",
+      "credits": "ASSET_CREDITS.md"
+    }
+  }
+}

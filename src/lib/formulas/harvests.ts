@@ -1,61 +1,107 @@
-/** Урожаи и активный период.
- *
- *  Формулы из ТЗ:
- *
- *    Доступные дни после первого созревания
- *      = Оставшиеся дни сезона − Дни до созревания
- *
- *    Если культура одноразовая:
- *      Сборов = 1, если хватает дней; иначе 0.
- *
- *    Если культура многоразовая:
- *      Сборов = 1 + floor(Доступные дни после первого созревания / Дни регенерации)
- *
- *    Дни роста = Дни до созревания + (Сборов − 1) × Дни регенерации
- */
+/** Полив каждый день; одноразовые культуры пересаживаются в день сбора. */
 
-import type { Crop } from "@/types/crop";
+import type { Crop, Season } from "@/types/crop";
+import type { FertilizerId } from "@/types/farm";
+import { adjustedGrowthDays } from "./growth";
 
-/** Сколько дней доступно для культуры от дня посадки до конца сезона.
- *
- *  Многосезонные культуры (sezons.length > 1) расширяют период до
- *  суммарной длины своих сезонов. Для теплицы (any) — 112 дней.
- */
+const SEASON_ORDER: Season[] = ["spring", "summer", "fall", "winter"];
+
+export interface HarvestOptions {
+  season?: Season;
+  greenhouse?: boolean;
+  /** Окно от дня посадки, включая этот день. */
+  horizonDays?: number;
+  fertilizer?: FertilizerId;
+  agriculturistBonus?: boolean;
+}
+
+/** Число ночей роста. Посадка 1-го, рост 4 дня: сбор 5-го. */
 export function activeDaysAvailable(
   crop: Crop,
   plantDay: number,
   seasonLength: number,
+  options: HarvestOptions = {},
 ): number {
-  if (crop.seasons.includes("any")) {
-    return 4 * seasonLength - (plantDay - 1);
+  if (
+    !Number.isInteger(seasonLength) ||
+    seasonLength < 1 ||
+    !Number.isInteger(plantDay) ||
+    plantDay < 1 ||
+    plantDay > seasonLength
+  )
+    return 0;
+
+  const greenhouse =
+    options.greenhouse ||
+    options.season === "any" ||
+    (options.season === undefined && crop.seasons.includes("any"));
+  let available: number;
+
+  if (greenhouse) {
+    available = 4 * seasonLength - plantDay;
+  } else {
+    const season = options.season ?? crop.seasons[0];
+    const start = SEASON_ORDER.indexOf(season);
+    if (start < 0 || !crop.seasons.includes(season)) return 0;
+
+    let span = 1;
+    while (
+      span < SEASON_ORDER.length &&
+      crop.seasons.includes(SEASON_ORDER[(start + span) % SEASON_ORDER.length])
+    )
+      span += 1;
+    available = span * seasonLength - plantDay;
   }
-  const span = crop.seasons.length * seasonLength;
-  // День посадки ≥ 1; «−1» — мы посадили в начале указанного дня.
-  return Math.max(0, span - (plantDay - 1));
+
+  if (options.horizonDays !== undefined) {
+    if (!Number.isFinite(options.horizonDays) || options.horizonDays < 1)
+      return 0;
+    const requested = Math.floor(options.horizonDays) - 1;
+    available = greenhouse ? requested : Math.min(available, requested);
+  }
+  return Math.max(0, available);
 }
 
 export function computeHarvests(
   crop: Crop,
   plantDay: number,
   seasonLength: number,
-): { harvests: number; growthDaysTotal: number; remainingDays: number } {
-  const available = activeDaysAvailable(crop, plantDay, seasonLength);
-
-  if (available < crop.growthDays) {
-    return { harvests: 0, growthDaysTotal: 0, remainingDays: available };
-  }
-
-  // Без регенерации — ровно один сбор.
-  if (crop.regrowthDays === null) {
+  options: HarvestOptions = {},
+): {
+  harvests: number;
+  growthDaysTotal: number;
+  remainingDays: number;
+  harvestDays: number[];
+} {
+  const available = activeDaysAvailable(crop, plantDay, seasonLength, options);
+  const growthDays = adjustedGrowthDays(
+    crop,
+    options.fertilizer,
+    options.agriculturistBonus,
+  );
+  if (growthDays <= 0 || available < growthDays) {
     return {
-      harvests: 1,
-      growthDaysTotal: crop.growthDays,
+      harvests: 0,
+      growthDaysTotal: 0,
       remainingDays: available,
+      harvestDays: [],
     };
   }
 
-  const afterFirst = available - crop.growthDays;
-  const harvests = 1 + Math.floor(afterFirst / crop.regrowthDays);
-  const growthDaysTotal = crop.growthDays + (harvests - 1) * crop.regrowthDays;
-  return { harvests, growthDaysTotal, remainingDays: available };
+  const interval = crop.regrowthDays ?? growthDays;
+  if (interval <= 0) {
+    return {
+      harvests: 0,
+      growthDaysTotal: 0,
+      remainingDays: available,
+      harvestDays: [],
+    };
+  }
+  const harvests = 1 + Math.floor((available - growthDays) / interval);
+  const growthDaysTotal = growthDays + (harvests - 1) * interval;
+  const harvestDays = Array.from(
+    { length: harvests },
+    (_, index) => plantDay + growthDays + index * interval,
+  );
+  return { harvests, growthDaysTotal, remainingDays: available, harvestDays };
 }

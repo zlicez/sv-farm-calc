@@ -1,13 +1,4 @@
-/** Сравнение каналов продажи: сырьё / банка / бочка.
- *
- *  Главная идея — учитываем ВРЕМЯ переработки, а не только цену.
- *  Самая дорогая продажа не всегда самая эффективная: вино = 3× × baseSellPrice,
- *  но ждать его 6.94 дня. Сырая продажа = 0 дней, цена ниже.
- *
- *  profitPerDayPerMachine = pricePerUnit / max(1, processingDays)
- *  Для сырья принимаем processingDays = 1 (один сбор = один игровой день
- *  работы фермы; без этой нормировки сырьё всегда «бесконечно эффективно»).
- */
+/** Сравнение цены продукции и дополнительной прибыли за занятое время машины. */
 
 import { findCrop } from "@/data/crops";
 import {
@@ -15,39 +6,88 @@ import {
   juiceKegPrice,
   MINUTES_PER_DAY,
   preservesJarPrice,
-  TILLER_MULTIPLIER,
   wineKegPrice,
 } from "@/data/processing";
 import type { Crop, ProcessingType } from "@/types/crop";
-import type { ProcessingComparison, ProcessingOption } from "@/types/calculator";
-import { tillerApplies } from "./cropProfit";
+import type {
+  ProcessingComparison,
+  ProcessingOption,
+} from "@/types/calculator";
+import { goldPrice, rawUnitPrice } from "./pricing";
+import type { FarmFactors } from "@/types/farm";
+import { expectedRawUnitPrice } from "./quality";
 
-export function processedUnitPrice(crop: Crop, type: ProcessingType): number | null {
+export function processedUnitPrice(
+  crop: Crop,
+  type: ProcessingType,
+): number | null {
   if (type === "raw") return crop.sellPriceBase;
 
   if (type === "preservesJar") {
-    const r = crop.processing.preservesJar;
-    if (!r.available) return null;
-    if (r.priceFormula === "fixed" && r.fixedPrice !== undefined) return r.fixedPrice;
+    const rule = crop.processing.preservesJar;
+    if (!rule.available) return null;
+    if (rule.priceFormula === "fixed") return rule.fixedPrice ?? null;
     return preservesJarPrice(crop.sellPriceBase);
   }
 
-  // keg
-  const k = crop.processing.keg;
-  if (!k.available) return null;
-  if (k.priceFormula === "fixed" && k.fixedPrice !== undefined) return k.fixedPrice;
-  if (k.priceFormula === "3x") return wineKegPrice(crop.sellPriceBase);
-  if (k.priceFormula === "2.25x") return juiceKegPrice(crop.sellPriceBase);
+  const rule = crop.processing.keg;
+  if (!rule.available) return null;
+  if (rule.priceFormula === "fixed") return rule.fixedPrice ?? null;
+  if (rule.priceFormula === "3x") return wineKegPrice(crop.sellPriceBase);
+  if (rule.priceFormula === "2.25x") return juiceKegPrice(crop.sellPriceBase);
   return null;
 }
 
+export function processingInputQuantity(
+  crop: Crop,
+  type: ProcessingType,
+): number {
+  if (type === "raw") return 1;
+  const rule =
+    type === "preservesJar"
+      ? crop.processing.preservesJar
+      : crop.processing.keg;
+  return Math.max(1, Math.floor(rule.inputQuantity ?? 1));
+}
+
+export function saleUnitPrice(
+  crop: Crop,
+  type: ProcessingType,
+  tillerBonus: boolean,
+  artisanBonus: boolean,
+): number | null {
+  if (type === "raw") return rawUnitPrice(crop, tillerBonus);
+  const price = processedUnitPrice(crop, type);
+  if (price === null) return null;
+  const rule =
+    type === "preservesJar"
+      ? crop.processing.preservesJar
+      : crop.processing.keg;
+  return goldPrice(
+    price *
+      (artisanBonus && rule.artisanEligible !== false ? ARTISAN_MULTIPLIER : 1),
+  );
+}
+
+/** Полные игровые сутки: 1600 минут работы машины, включая ускоренную ночь. */
 export function processingDays(type: ProcessingType, crop: Crop): number {
-  if (type === "raw") return 0;
+  if (type === "raw" || processedUnitPrice(crop, type) === null) return 0;
   const minutes =
     type === "preservesJar"
-      ? crop.processing.preservesJar.processingMinutes ?? 0
-      : crop.processing.keg.processingMinutes ?? 0;
+      ? (crop.processing.preservesJar.processingMinutes ?? 0)
+      : (crop.processing.keg.processingMinutes ?? 0);
   return minutes / MINUTES_PER_DAY;
+}
+
+/** Загрузка в 06:00; продукты, готовые после 02:00, забираются следующим утром. */
+export function processingCollectionOffsetDays(
+  type: ProcessingType,
+  crop: Crop,
+): number {
+  const days = processingDays(type, crop);
+  const fullDays = Math.floor(days);
+  const daytimeMinutes = (days - fullDays) * MINUTES_PER_DAY;
+  return fullDays + (daytimeMinutes >= 1200 - 1e-9 ? 1 : 0);
 }
 
 function buildOption(
@@ -55,38 +95,35 @@ function buildOption(
   type: ProcessingType,
   tillerBonus: boolean,
   artisanBonus: boolean,
+  factors: FarmFactors = {},
 ): ProcessingOption | null {
-  const base = processedUnitPrice(crop, type);
-  if (base === null) return null;
+  const pricePerUnit =
+    type === "raw"
+      ? expectedRawUnitPrice(crop, tillerBonus, factors)
+      : saleUnitPrice(crop, type, tillerBonus, artisanBonus);
+  if (pricePerUnit === null) return null;
 
-  let pricePerUnit = base;
-  let productName = "Урожай";
-
-  if (type === "raw") {
-    productName = crop.nameRu;
-    if (tillerBonus && tillerApplies(crop.productType)) {
-      pricePerUnit = pricePerUnit * TILLER_MULTIPLIER;
-    }
-  } else if (type === "preservesJar") {
-    productName = crop.processing.preservesJar.productName ?? "Pickles/Jam";
-    if (artisanBonus) pricePerUnit *= ARTISAN_MULTIPLIER;
-  } else {
-    productName = crop.processing.keg.productName ?? "Wine/Juice";
-    if (artisanBonus) pricePerUnit *= ARTISAN_MULTIPLIER;
-  }
-
+  const rule =
+    type === "preservesJar"
+      ? crop.processing.preservesJar
+      : crop.processing.keg;
+  const productName =
+    type === "raw" ? crop.nameRu : (rule.productName ?? "Готовый продукт");
+  const inputQuantity = processingInputQuantity(crop, type);
+  const rawInputValue =
+    expectedRawUnitPrice(crop, tillerBonus, factors) * inputQuantity;
+  const profitPerUnit = type === "raw" ? 0 : pricePerUnit - rawInputValue;
   const procDays = processingDays(type, crop);
-  // Эффективность на одну машину за день. Для raw нормируем на 1 день.
-  const profitPerDayPerMachine =
-    procDays === 0 ? pricePerUnit : pricePerUnit / procDays;
 
   return {
     type,
     productName,
     pricePerUnit,
     processingDays: procDays,
-    profitPerUnit: pricePerUnit, // затрат на переработку нет (топливо/время не считаем)
-    profitPerDayPerMachine,
+    inputQuantity,
+    rawInputValue,
+    profitPerUnit,
+    profitPerDayPerMachine: procDays > 0 ? profitPerUnit / procDays : 0,
   };
 }
 
@@ -94,22 +131,33 @@ export function compareProcessing(
   cropId: string,
   tillerBonus: boolean,
   artisanBonus: boolean,
+  factors: FarmFactors = {},
 ): ProcessingComparison | null {
   const crop = findCrop(cropId);
   if (!crop) return null;
 
-  const raw = buildOption(crop, "raw", tillerBonus, artisanBonus)!;
-  const preservesJar = buildOption(crop, "preservesJar", tillerBonus, artisanBonus);
-  const keg = buildOption(crop, "keg", tillerBonus, artisanBonus);
-
-  const all: ProcessingOption[] = [raw];
-  if (preservesJar) all.push(preservesJar);
-  if (keg) all.push(keg);
-
-  const bestByDay = all.reduce((a, b) =>
-    b.profitPerDayPerMachine > a.profitPerDayPerMachine ? b : a,
+  const raw = buildOption(crop, "raw", tillerBonus, artisanBonus, factors)!;
+  const preservesJar = buildOption(
+    crop,
+    "preservesJar",
+    tillerBonus,
+    artisanBonus,
+    factors,
   );
-  const bestByAbs = all.reduce((a, b) => (b.pricePerUnit > a.pricePerUnit ? b : a));
+  const keg = buildOption(crop, "keg", tillerBonus, artisanBonus, factors);
+  const all: ProcessingOption[] = [raw, preservesJar, keg].filter(
+    (option): option is ProcessingOption => option !== null,
+  );
+  const bestByDay = all.reduce((best, option) =>
+    option.profitPerDayPerMachine > best.profitPerDayPerMachine ? option : best,
+  );
+  // Сравнение на одинаковое количество сырья: кофе требует пять зёрен.
+  const bestByAbs = all.reduce((best, option) =>
+    option.pricePerUnit / option.inputQuantity >
+    best.pricePerUnit / best.inputQuantity
+      ? option
+      : best,
+  );
 
   return {
     cropId,
